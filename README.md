@@ -7,7 +7,7 @@
 Based in London, building practical software across full-stack development, AI and automation.
 
 [![Portfolio](https://img.shields.io/badge/View_my_portfolio-0B1F3A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://t3hj.github.io/portfolio-website/)
-[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/tehj-k-patel/)
+[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/tehj-patel-56a5562a2/)
 
 **Open to graduate and junior opportunities in software engineering and technology.**
 
@@ -39,6 +39,14 @@ A civic reporting application with AI-assisted issue descriptions, image metadat
 **Python · Streamlit · Supabase · Claude / Ollama · Pandas**
 [Explore the code](https://github.com/t3hj/Local-Lens)
 
+### [Sentinel](https://github.com/t3hj/sentinel)
+**Cybersecurity incident investigation, built with security by design.**
+
+A security operations and incident response prototype with deterministic 0–100 risk scoring, evidence-backed detection, human-approved simulated remediation and a full audit trail. Analysis is deterministic, with a defined boundary for future model integration.
+
+**React · TypeScript · Vite · Supabase · PostgreSQL · Edge Functions**
+[Explore the code](https://github.com/t3hj/sentinel)
+
 ### [Sillage](https://github.com/t3hj/Sillage)
 **A fragrance wardrobe built from a personal interest.**
 
@@ -63,6 +71,7 @@ A prototype exploring deterministic checks, evidence-backed findings, risk scori
 | --- | --- | --- |
 | RoboThink Register | Operational workflows, progression rules and staff permissions | README, unit tests and staff guides |
 | Local Lens | Image analysis, structured reporting and geolocation | README and Python service layer |
+| Sentinel | Deterministic risk scoring, detection rules and auditable remediation | README, architecture and threat-model docs |
 | Sillage | Device-local data, offline behaviour and weather-based recommendations | Public explorer and Node tests |
 | ForgeFlow | API boundaries, queues, risk scoring and auditability | Architecture docs and tested domain modules |
 
@@ -107,6 +116,6 @@ Contributed to a university team project using React, Java and Spring Boot, incl
 
 **Have a role or project in mind? Let's connect.**
 
-[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Explore my repositories](https://github.com/t3hj?tab=repositories)
+[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-patel-56a5562a2/) · [Explore my repositories](https://github.com/t3hj?tab=repositories)
 
 </div>
