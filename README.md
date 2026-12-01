@@ -50,7 +50,7 @@ A security operations and incident response prototype with deterministic 0–100
 ### [Sillage](https://github.com/t3hj/Sillage)
 **A fragrance wardrobe built from a personal interest.**
 
-Organise a collection, compare scents, find daily picks for the weather and occasion, and keep a wear journal. The live app stores collection data on the current device and supports backups and offline collection browsing.
+Organise a collection from a 1,515-fragrance catalogue, compare scents, find daily picks for the weather and occasion, and keep a wear journal. The live app stores collection data on the current device and supports backups and offline collection browsing.
 
 **JavaScript · Browser storage · Weather APIs · GitHub Pages**
 [Try the live app](https://t3hj.github.io/Sillage/) · [Explore the code](https://github.com/t3hj/Sillage)
