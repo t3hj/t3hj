@@ -7,7 +7,7 @@
 Based in London, building practical software across full-stack development, AI and automation.
 
 [![Portfolio](https://img.shields.io/badge/View_my_portfolio-0B1F3A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://t3hj.github.io/portfolio-website/)
-[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/tehj-patel-56a5562a2/)
+[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/tehj-k-patel/)
 
 **Open to graduate and junior opportunities in software engineering and technology.**
 
@@ -36,7 +36,7 @@ An authenticated staff application bringing attendance, lesson progression, asse
 
 A civic reporting application with AI-assisted issue descriptions, image metadata and geolocation, duplicate-photo protection, map views and council insights.
 
-**Python · Streamlit · Supabase · Claude / Ollama · Pandas**
+**Python · Streamlit · Supabase · Claude · Pandas**
 [Explore the code](https://github.com/t3hj/Local-Lens)
 
 ### [Sentinel](https://github.com/t3hj/sentinel)
@@ -50,7 +50,7 @@ A security operations and incident response prototype with deterministic 0–100
 ### [Sillage](https://github.com/t3hj/Sillage)
 **A fragrance wardrobe built from a personal interest.**
 
-Organise a collection, compare scents, find daily picks for the weather and occasion, and keep a wear journal. The live app stores collection data on the current device and supports backups and offline collection browsing.
+Organise a collection from a 1,515-fragrance catalogue, compare scents, find daily picks for the weather and occasion, and keep a wear journal. The live app stores collection data on the current device and supports backups and offline collection browsing.
 
 **JavaScript · Browser storage · Weather APIs · GitHub Pages**
 [Try the live app](https://t3hj.github.io/Sillage/) · [Explore the code](https://github.com/t3hj/Sillage)
@@ -63,6 +63,22 @@ A prototype exploring deterministic checks, evidence-backed findings, risk scori
 **TypeScript · React · Node.js · Prisma · PostgreSQL · Redis**
 [Explore the code and current scope](https://github.com/t3hj/ForgeFlow)
 
+### [FPL Scout](https://github.com/t3hj/FPL-Scout)
+**A free Fantasy Premier League scout dashboard, live.**
+
+Scout rankings by form, value, fixtures and xGI, captain picks, transfer planner and a load-your-team tool for any FPL entry ID.
+
+**Python · JavaScript · FPL API · GitHub Pages**
+[Try the live dashboard](https://t3hj.github.io/FPL-Scout/) · [Explore the code](https://github.com/t3hj/FPL-Scout)
+
+### [Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics)
+**Data-driven Champions League squads and fantasy projections, live.**
+
+Best XI builder in six formations, player attacking output, opponent evaluation and UCL Fantasy projections, self-updating.
+
+**Python · JavaScript · Football APIs · GitHub Pages**
+[Try the live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [Explore the code](https://github.com/t3hj/Champions-League-Analytics)
+
 **More to explore:** [SwiftBot Navigation](https://github.com/t3hj/SwiftBotNavigation) · [All repositories](https://github.com/t3hj?tab=repositories) · [Full project portfolio](https://t3hj.github.io/portfolio-website/#projects)
 
 ## Start with these projects
@@ -74,6 +90,8 @@ A prototype exploring deterministic checks, evidence-backed findings, risk scori
 | Sentinel | Deterministic risk scoring, detection rules and auditable remediation | README, architecture and threat-model docs |
 | Sillage | Device-local data, offline behaviour and weather-based recommendations | Public explorer and Node tests |
 | ForgeFlow | API boundaries, queues, risk scoring and auditability | Architecture docs and tested domain modules |
+| FPL Scout | Live squad data, scout rankings and transfer planning | Live dashboard and Python source |
+| Champions League Analytics | Fantasy projections, XI builder and fixture analysis | Live dashboard and Python source |
 
 ## Technologies I work with
 
@@ -116,6 +134,6 @@ Contributed to a university team project using React, Java and Spring Boot, incl
 
 **Have a role or project in mind? Let's connect.**
 
-[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-patel-56a5562a2/) · [Explore my repositories](https://github.com/t3hj?tab=repositories)
+[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Explore my repositories](https://github.com/t3hj?tab=repositories)
 
 </div>
