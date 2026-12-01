@@ -36,7 +36,7 @@ An authenticated staff application bringing attendance, lesson progression, asse
 
 A civic reporting application with AI-assisted issue descriptions, image metadata and geolocation, duplicate-photo protection, map views and council insights.
 
-**Python · Streamlit · Supabase · Claude / Ollama · Pandas**
+**Python · Streamlit · Supabase · Claude · Pandas**
 [Explore the code](https://github.com/t3hj/Local-Lens)
 
 ### [Sentinel](https://github.com/t3hj/sentinel)
