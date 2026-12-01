@@ -7,7 +7,7 @@
 Based in London, building practical software across full-stack development, AI and automation.
 
 [![Portfolio](https://img.shields.io/badge/View_my_portfolio-0B1F3A?style=for-the-badge&logo=googlechrome&logoColor=white)](https://t3hj.github.io/portfolio-website/)
-[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/tehj-patel-56a5562a2/)
+[![LinkedIn](https://img.shields.io/badge/Connect_on_LinkedIn-0A66C2?style=for-the-badge)](https://www.linkedin.com/in/tehj-k-patel/)
 
 **Open to graduate and junior opportunities in software engineering and technology.**
 
@@ -116,6 +116,6 @@ Contributed to a university team project using React, Java and Spring Boot, incl
 
 **Have a role or project in mind? Let's connect.**
 
-[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-patel-56a5562a2/) · [Explore my repositories](https://github.com/t3hj?tab=repositories)
+[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Explore my repositories](https://github.com/t3hj?tab=repositories)
 
 </div>
