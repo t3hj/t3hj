@@ -29,12 +29,12 @@ having taught 500+ students aged 4–14.
 
 ## What I'm building now
 
-- **Sillage** — a fragrance wardrobe over a 1,515-scent catalogue, with daily picks,
+- **Sillage** — a fragrance wardrobe over a 2,098-scent catalogue, with daily picks,
   layering and optional account sync. [Try it live](https://t3hj.github.io/Sillage/)
 - **FPL Scout** — a free Fantasy Premier League scout dashboard, refreshed daily.
   [Try it live](https://t3hj.github.io/FPL-Scout/)
-- **Champions League Analytics** — data-driven UCL squads and fantasy projections,
-  self-updating. [Try it live](https://t3hj.github.io/Champions-League-Analytics/)
+- **Champions League Analytics** — data-driven UCL squads and fantasy projections
+  with explained picks. [Try it live](https://t3hj.github.io/Champions-League-Analytics/)
 
 ## Selected projects
 
