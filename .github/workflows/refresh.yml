@@ -1,0 +1,19 @@
+name: Refresh proof board
+on:
+  schedule: [{cron: "17 6 * * 1"}]
+  workflow_dispatch:
+permissions: {contents: write}
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python scripts/render.py
+      - run: |
+          git config user.name "Tehj Patel"
+          git config user.email "tehjpatel@gmail.com"
+          git add assets status.json
+          git diff --cached --quiet || git commit -m "Refresh proof board"
+          git push
