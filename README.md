@@ -1,10 +1,11 @@
-# Tehj Patel — receipts, not claims
+![Tehj Patel — Software Engineer, London](assets/hero.svg)
 
-London · Brunel Computer Science 2:1 (2026) · Master Instructor, taught 500+ students
-[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · tehjpatel@gmail.com
+### 👋 Hi, I'm Tehj — I build live products, then prove they work.
 
-Most profiles list skills. This one shows proof, dates it, and labels what is stale.
-If a number below cannot be checked, it says so.
+**Brunel Computer Science 2:1 · London · Master Instructor (500+ students taught)**
+[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Sillage](https://t3hj.github.io/Sillage/) · [FPL Scout](https://t3hj.github.io/FPL-Scout/)
+
+> Fragrance wardrobe with 2,098 scents, football analytics, and two GitHub Marketplace tools — every number below is dated and checkable, including the limits.
 
 ![Proof board](assets/proof-board.svg)
 
