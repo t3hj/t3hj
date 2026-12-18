@@ -13,6 +13,13 @@
 
 **30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
+## See it — don't take my word for it
+
+| [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — live FPL data | [Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics) |
+|---|---|---|
+| [![Sillage live app](assets/demo/sillage.jpg)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.jpg)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.jpg)](https://github.com/t3hj/Champions-League-Analytics) |
+| 2,098 scents · 579 guides · free | Load your team by entry ID | Freshness labelled, stale included |
+
 ![Proof board](assets/proof-board.svg)
 
 ## Live right now
