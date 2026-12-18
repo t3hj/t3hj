@@ -3,9 +3,15 @@
 ### 👋 Hi, I'm Tehj — I build live products, then prove they work.
 
 **Brunel Computer Science 2:1 · London · Master Instructor (500+ students taught)**
-[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Sillage](https://t3hj.github.io/Sillage/) · [FPL Scout](https://t3hj.github.io/FPL-Scout/)
+**Open to graduate / junior software roles in London** — full-stack, AI and security-leaning.
+
+[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Sillage](https://t3hj.github.io/Sillage/) · [FPL Scout](https://t3hj.github.io/FPL-Scout/) · [Email](mailto:tehjpatel@gmail.com)
+
+**Stack:** Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL/Supabase · Docker · GitHub Actions
 
 > Fragrance wardrobe with 2,098 scents, football analytics, and two GitHub Marketplace tools — every number below is dated and checkable, including the limits.
+
+**30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
 ![Proof board](assets/proof-board.svg)
 
