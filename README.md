@@ -11,6 +11,12 @@
 
 > Fragrance wardrobe with 2,098 scents, football analytics, and two GitHub Marketplace tools — every number below is dated and checkable, including the limits.
 
+By day I teach robotics and coding as a Master Instructor — 500+ students, which is where the "explain it plainly, then prove it" habit comes from. The projects below started as my own problems: a fragrance wardrobe I actually use daily, FPL transfers I kept doing in a spreadsheet, and agent work I wanted receipts for.
+
+**Pick your door:** hiring → [portfolio](https://t3hj.github.io/portfolio-website/) + the live table below · developer → [try the proof tools](#try-the-proof-tools) in your own repo · just curious → open [Sillage](https://t3hj.github.io/Sillage/) and search a fragrance you own.
+
+**Now (Dec 2026):** shipping the two Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
+
 **30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
 ## See it — don't take my word for it
