@@ -11,7 +11,7 @@ Based in London, building practical software across full-stack development, AI a
 
 **Open to graduate and junior software engineering roles.**
 
-<a href="https://gitscout.io/u/t3hj"><img src="https://gitscout.io/badge/t3hj.png" alt="Gitscout card" width="220" /></a>
+
 
 </div>
 
