@@ -83,9 +83,16 @@ small verified fixes only. I do not trade stars or follows.
 
 ## Try the proof tools
 
+[![Agent Receipts CI](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml)
+[![Repo Shopfront Linter CI](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml)
+
 ```yaml
 - uses: t3hj/agent-receipts@v1
 - uses: t3hj/repo-shopfront-linter@v1
 ```
+
+Both are live on the GitHub Marketplace: [Verify Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) · [Check Repo Shopfront](https://github.com/marketplace/actions/check-repo-shopfront). If one saves you time, a star on that repo helps the next person find it — no trades, no follow-for-follow.
+
+**Merged upstream, small verified fixes:** [repowise #7534](https://github.com/repowise-dev/repowise/pull/7534) · [Nauro #855](https://github.com/Nauro-AI/nauro/pull/855) · [OpsiMate #1528](https://github.com/OpsiMate/OpsiMate/pull/1528) · [algo-solutions #566](https://github.com/Huerte/algo-solutions/pull/566)
 
 Found a stale claim on this page? Open an issue — fixing it same day is the point.
