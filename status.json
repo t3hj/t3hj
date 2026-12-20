@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-20",
   "projects": [
-    {"name":"Sillage","status":"live","proof":"2,098 scents · 579 guides · 118 verified bottle photos","url":"https://t3hj.github.io/Sillage/"},
+    {"name":"Sillage","status":"live","proof":"2,098 scents · 206 brands · 579 guides (checked 18 Dec 2026)","url":"https://t3hj.github.io/Sillage/"},
     {"name":"FPL Scout","status":"live","proof":"Own Vercel proxy · team load verified 18 Dec","url":"https://t3hj.github.io/FPL-Scout/"},
-    {"name":"Champions League Analytics","status":"live","proof":"PL data fresh · non-PL injuries labelled stale","url":"https://github.com/t3hj/Champions-League-Analytics"},
+    {"name":"Champions League Analytics","status":"live","proof":"PL data fresh, checked 20 Dec 2026 · non-PL injuries stale since 29 Nov 2026, labelled stale","url":"https://t3hj.github.io/Champions-League-Analytics/"},
     {"name":"Agent Receipts","status":"marketplace","proof":"v0.1.0 · CI green · shopfront 99/100","url":"https://github.com/marketplace/actions/verify-agent-receipts"},
     {"name":"Repo Shopfront Linter","status":"shipping","proof":"14/14 tests · dogfood 99/100","url":"https://github.com/t3hj/repo-shopfront-linter"},
     {"name":"Sentinel","status":"prototype","proof":"Deterministic scoring · human-approved remediation","url":"https://github.com/t3hj/sentinel"}
