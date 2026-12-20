@@ -1,4 +1,4 @@
-![Tehj Patel — Software Engineer, London](assets/hero.svg)
+<p align="center"><img src="assets/hero.svg" alt="Tehj Patel — Software Engineer, London" width="68%"></p>
 
 ### 👋 Hi, I'm Tehj — I build live products, then prove they work.
 
