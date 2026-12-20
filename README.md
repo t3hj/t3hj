@@ -76,7 +76,7 @@ curated one — the same rule as the stale-data labels above.
 Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL /
 Supabase · Docker · GitHub Actions. Chosen per project, not listed for keywords.
 
-Outside contributions: four merged upstream pull requests by 17 Dec 2026,
+Outside contributions: six merged upstream pull requests by 20 Dec 2026,
 small verified fixes only. I do not trade stars or follows.
 
 </details>
@@ -93,6 +93,6 @@ small verified fixes only. I do not trade stars or follows.
 
 Both are live on the GitHub Marketplace: [Verify Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) · [Check Repo Shopfront](https://github.com/marketplace/actions/check-repo-shopfront). If one saves you time, a star on that repo helps the next person find it — no trades, no follow-for-follow.
 
-**Merged upstream, small verified fixes:** [repowise #7534](https://github.com/repowise-dev/repowise/pull/7534) · [Nauro #855](https://github.com/Nauro-AI/nauro/pull/855) · [OpsiMate #1528](https://github.com/OpsiMate/OpsiMate/pull/1528) · [algo-solutions #566](https://github.com/Huerte/algo-solutions/pull/566)
+**Merged upstream, small verified fixes:** [repowise #7534](https://github.com/repowise-dev/repowise/pull/7534) · [Nauro #855](https://github.com/Nauro-AI/nauro/pull/855) · [OpsiMate #1528](https://github.com/OpsiMate/OpsiMate/pull/1528) · [algo-solutions #566](https://github.com/Huerte/algo-solutions/pull/566) · [autoxgb #183](https://github.com/esploro-group/autoxgb/pull/183) · [bondfoundry #134](https://github.com/esploro-group/bondfoundry/pull/134)
 
 Found a stale claim on this page? Open an issue — fixing it same day is the point.
