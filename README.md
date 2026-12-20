@@ -3,9 +3,19 @@
 ### 👋 Hi, I'm Tehj — I build live products, then prove they work.
 
 **Brunel Computer Science 2:1 · London · Master Instructor (500+ students taught)**
+
 **Open to graduate / junior software roles in London** — full-stack, AI and security-leaning.
 
-[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Sillage](https://t3hj.github.io/Sillage/) · [FPL Scout](https://t3hj.github.io/FPL-Scout/) · [Email](mailto:tehjpatel@gmail.com)
+[Portfolio](https://t3hj.github.io/portfolio-website/) · [LinkedIn](https://www.linkedin.com/in/tehj-k-patel/) · [Sillage](https://t3hj.github.io/Sillage/) · [FPL Scout](https://t3hj.github.io/FPL-Scout/) · [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) · [Email](mailto:tehjpatel@gmail.com)
+
+**Playable:** [Snake](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) · [Rock Paper Scissors](https://t3hj.github.io/portfolio-website/demos/RockPaperScissorsGUI/) · [Sign the guestbook](https://t3hj.github.io/portfolio-website/guestbook.html)
+
+## See it — live demos
+
+| [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — Fantasy Premier League | [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) — Champions League |
+|---|---|---|
+| [![Sillage demo](https://raw.githubusercontent.com/t3hj/Sillage/main/docs/demo.gif)](https://t3hj.github.io/Sillage/) | [![FPL Scout demo](https://raw.githubusercontent.com/t3hj/FPL-Scout/main/docs/demo.gif)](https://t3hj.github.io/FPL-Scout/) | [![UCL Fantasy XI demo](https://raw.githubusercontent.com/t3hj/Champions-League-Analytics/main/docs/demo.gif)](https://t3hj.github.io/Champions-League-Analytics/) |
+| 2,098 scents · 579 guides · free | Load your team by entry ID | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [Repo](https://github.com/t3hj/Champions-League-Analytics) |
 
 **Stack:** Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL/Supabase · Docker · GitHub Actions
 
@@ -17,82 +27,71 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 **Now (Dec 2026):** shipping the two Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
 
-**30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
+**30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) for the Champions League dashboard, or add a Marketplace Action below to your own repo.
 
-## See it — don't take my word for it
+## Try the proof tools — quick install
 
-| [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — live FPL data | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) |
-|---|---|---|
-| [![Sillage live app](assets/demo/sillage.jpg)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.jpg)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.jpg)](https://t3hj.github.io/Champions-League-Analytics/) |
-| 2,098 scents · 579 guides · free | Load your team by entry ID | Freshness labelled, stale included |
+| [agent-receipts](https://github.com/t3hj/agent-receipts) | [repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter) |
+|---|---|
+| [![agent-receipts demo](https://raw.githubusercontent.com/t3hj/agent-receipts/main/docs/demo.gif)](https://github.com/t3hj/agent-receipts) | [![repo-shopfront-linter demo](https://raw.githubusercontent.com/t3hj/repo-shopfront-linter/main/docs/demo.gif)](https://github.com/t3hj/repo-shopfront-linter) |
 
-<!-- Proof board removed: the live table below is the single proof surface. -->
+```yaml
+# .github/workflows/proof.yml — add to your repo, open a PR, read the comments
+name: Proof
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+jobs:
+  proof:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: t3hj/agent-receipts@v1   # hash-chained receipt: commits, tests, approvals
+      - uses: t3hj/repo-shopfront-linter@v1   # README / topics / licence / stale-claim lint
+```
+
+No install needed for the CLIs: `npx agent-receipts verify` · `npx repo-shopfront-linter .` — both MIT, zero runtime dependencies, Node ≥ 18.
 
 ## Live right now
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (checked 18 Dec 2026) | Only 118 verified bottle photos (5.6%) — coverage is the bottleneck |
-| [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, verified 18 Dec 2026 | Public data source, cached 60s |
-| [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) | Premier League data fresh, checked 20 Dec 2026 | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
-| [Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) | Marketplace Action, v0.1.0, CI green | Proves a record was not altered — not that claims are true |
-| [Repo Shopfront Linter](https://github.com/t3hj/repo-shopfront-linter) | 14/14 tests, dogfood report in repo | Social-preview upload cannot be checked from a checkout |
-| [Sentinel](https://github.com/t3hj/sentinel) | Deterministic scoring, evidence per score | Prototype; demo needs sign-in |
+| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (checked 18 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
+| [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Live FPL API data, entry-ID team load, captain/transfer logic | Snapshot fallbacks when the FPL API is down, labelled as such |
+| [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [repo](https://github.com/t3hj/Champions-League-Analytics) — best XIs in six formations, captain pick, 36 clubs | Projected points, not guarantees; freshness labelled |
+| [agent-receipts](https://github.com/t3hj/agent-receipts) | [Marketplace](https://github.com/marketplace/actions/agent-receipts) · hash-chained ledger, verify in CI | Proves what was recorded, not that the work was good |
+| [repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter) | [Marketplace](https://github.com/marketplace/actions/repo-shopfront-linter) · 20+ checks, SARIF output | Lints the shopfront, not the code behind it |
+| [sentinel](https://github.com/t3hj/sentinel) | Deterministic 0–100 risk scoring, human-approved simulated remediation, audit trail | Prototype with simulated remediation — no live infrastructure touched |
 
-![Shopfront scores](assets/shopfront.svg)
+## Featured projects
 
-<details>
-<summary><b>How this profile updates itself</b></summary>
+| Project | What it is | Stack |
+|---|---|---|
+| **[Sillage](https://github.com/t3hj/Sillage)** | Fragrance wardrobe: catalogue, weather-aware picks, layering, wear log | React · TypeScript · Supabase |
+| **[FPL Scout](https://github.com/t3hj/FPL-Scout)** | FPL dashboard: form, fixtures, value, transfers, captain picks | Python · TypeScript |
+| **[Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics)** | [Live UCL Fantasy XI dashboard](https://t3hj.github.io/Champions-League-Analytics/): projected points, best XIs, injury-aware rankings | Python · TypeScript |
+| **[agent-receipts](https://github.com/t3hj/agent-receipts)** | Tamper-evident proof ledger for coding-agent work | TypeScript · GitHub Action |
+| **[repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter)** | README/description/topics/licence/social-preview lint | TypeScript · GitHub Action |
+| **[sentinel](https://github.com/t3hj/sentinel)** | Security ops prototype: risk scoring, evidence-backed detection, audit trail | Python |
+| **[portfolio-website](https://github.com/t3hj/portfolio-website)** | [Portfolio](https://t3hj.github.io/portfolio-website/) with [playable demos](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) and a [guestbook](https://t3hj.github.io/portfolio-website/guestbook.html) | HTML · CSS · JavaScript |
 
-`status.json` is the single source. `scripts/render.py` redraws the proof board
-and shopfront scores from it. A scheduled Action reruns the linter on my own
-repos and commits only when a score or status actually changes — no daily
-noise commits, no contribution-graph farming.
+## Currently exploring
 
-```mermaid
-flowchart LR
-  A[status.json] --> B[render.py]
-  B --> C[proof-board.svg]
-  B --> D[shopfront.svg]
-  E[Shopfront Linter] --> A
-  F[Agent Receipts] --> G[hash-chained record]
-```
+- **Agent tooling with receipts** — making AI-written code auditable by default, not by trust.
+- **Data freshness labelling** — every dashboard number carries its date; stale is shown, not hidden.
+- **Teaching as a design constraint** — if a 12-year-old can't follow the explanation, the README isn't done.
 
-</details>
+## GitHub stats — as of 20 December 2026
 
-<details>
-<summary><b>Job search, honestly</b></summary>
+_Stats checked 20 December 2026. Cards below update automatically; the dated figures in the tables above were verified on the dates shown._
 
-500+ applications · 23+ processes progressed · 0 offers yet (17 Dec 2026).
-Assessments and interviews are sequenced before bed, deadlines tracked
-separately from sitting times. I would rather show the real funnel than a
-curated one — the same rule as the stale-data labels above.
+![Tehj's GitHub stats](https://github-readme-stats.vercel.app/api?username=t3hj&show_icons=true&theme=dark)
 
-</details>
+![Top languages](https://github-readme-stats.vercel.app/api/top-langs/?username=t3hj&layout=compact&theme=dark)
 
-<details>
-<summary><b>What I actually build with</b></summary>
+---
 
-Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL /
-Supabase · Docker · GitHub Actions. Chosen per project, not listed for keywords.
-
-Outside contributions: six merged upstream pull requests by 20 Dec 2026,
-small verified fixes only. I do not trade stars or follows.
-
-</details>
-
-## Try the proof tools
-
-[![Agent Receipts CI](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml)
-[![Repo Shopfront Linter CI](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml)
-
-```yaml
-- uses: t3hj/agent-receipts@v1
-- uses: t3hj/repo-shopfront-linter@v1
-```
-
-Both are live on the GitHub Marketplace: [Verify Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) · [Check Repo Shopfront](https://github.com/marketplace/actions/check-repo-shopfront). If one saves you time, a star on that repo helps the next person find it — no trades, no follow-for-follow.
-
-**Merged upstream, small verified fixes:** [repowise #7534](https://github.com/repowise-dev/repowise/pull/7534) · [Nauro #855](https://github.com/Nauro-AI/nauro/pull/855) · [OpsiMate #1528](https://github.com/OpsiMate/OpsiMate/pull/1528) · [algo-solutions #566](https://github.com/Huerte/algo-solutions/pull/566) · [autoxgb #183](https://github.com/esploro-group/autoxgb/pull/183) · [bondfoundry #134](https://github.com/esploro-group/bondfoundry/pull/134)
-
-Found a stale claim on this page? Open an issue — fixing it same day is the point.
+📫 tehjpatel@gmail.com · London · [Portfolio](https://t3hj.github.io/portfolio-website/) · [Guestbook](https://t3hj.github.io/portfolio-website/guestbook.html)
