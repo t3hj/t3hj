@@ -63,7 +63,7 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Live FPL API data, entry-ID team load, captain/transfer logic | Snapshot fallbacks when the FPL API is down, labelled as such |
 | [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [repo](https://github.com/t3hj/Champions-League-Analytics) — best XIs in six formations, captain pick, 36 clubs | Projected points, not guarantees; freshness labelled |
 | [agent-receipts](https://github.com/t3hj/agent-receipts) | [Marketplace](https://github.com/marketplace/actions/agent-receipts) · hash-chained ledger, verify in CI | Proves what was recorded, not that the work was good |
-| [repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter) | [Marketplace](https://github.com/marketplace/actions/repo-shopfront-linter) · 20+ checks, SARIF output | Lints the shopfront, not the code behind it |
+| [repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter) | [Marketplace](https://github.com/marketplace/actions/repo-shopfront-linter) · README/metadata/stale-claim checks, text/JSON/Markdown output | Lints the shopfront, not the code behind it |
 | [sentinel](https://github.com/t3hj/sentinel) | Deterministic 0–100 risk scoring, human-approved simulated remediation, audit trail | Prototype with simulated remediation — no live infrastructure touched |
 
 ## Featured projects
