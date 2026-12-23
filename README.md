@@ -53,7 +53,7 @@ jobs:
       - uses: t3hj/repo-shopfront-linter@v1   # README / topics / licence / stale-claim lint
 ```
 
-No install needed for the CLIs: `npx agent-receipts verify` · `npx repo-shopfront-linter .` — both MIT, zero runtime dependencies, Node ≥ 18.
+Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` · `pip install "git+https://github.com/t3hj/repo-shopfront-linter.git"` — both MIT, Python 3.10+, standard library only.
 
 ## Live right now
 
