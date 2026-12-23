@@ -73,9 +73,9 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 | **[Sillage](https://github.com/t3hj/Sillage)** | Fragrance wardrobe: catalogue, weather-aware picks, layering, wear log | React · TypeScript · Supabase |
 | **[FPL Scout](https://github.com/t3hj/FPL-Scout)** | FPL dashboard: form, fixtures, value, transfers, captain picks | Python · TypeScript |
 | **[Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics)** | [Live UCL Fantasy XI dashboard](https://t3hj.github.io/Champions-League-Analytics/): projected points, best XIs, injury-aware rankings | Python · TypeScript |
-| **[agent-receipts](https://github.com/t3hj/agent-receipts)** | Tamper-evident proof ledger for coding-agent work | TypeScript · GitHub Action |
-| **[repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter)** | README/description/topics/licence/social-preview lint | TypeScript · GitHub Action |
-| **[sentinel](https://github.com/t3hj/sentinel)** | Security ops prototype: risk scoring, evidence-backed detection, audit trail | Python |
+| **[agent-receipts](https://github.com/t3hj/agent-receipts)** | Tamper-evident proof ledger for coding-agent work | Python · GitHub Action |
+| **[repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter)** | README/description/topics/licence/social-preview lint | Python · GitHub Action |
+| **[sentinel](https://github.com/t3hj/sentinel)** | Security ops prototype: risk scoring, evidence-backed detection, audit trail | TypeScript · React · Supabase |
 | **[portfolio-website](https://github.com/t3hj/portfolio-website)** | [Portfolio](https://t3hj.github.io/portfolio-website/) with [playable demos](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) and a [guestbook](https://t3hj.github.io/portfolio-website/guestbook.html) | HTML · CSS · JavaScript |
 
 ## Currently exploring
