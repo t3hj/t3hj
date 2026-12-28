@@ -59,7 +59,7 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (checked 18 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
+| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (checked 28 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Live FPL API data, entry-ID team load, captain/transfer logic | Snapshot fallbacks when the FPL API is down, labelled as such |
 | [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [repo](https://github.com/t3hj/Champions-League-Analytics) — best XIs in six formations, captain pick, 36 clubs | Projected points, not guarantees; freshness labelled |
 | [agent-receipts](https://github.com/t3hj/agent-receipts) | [Marketplace](https://github.com/marketplace/actions/agent-receipts) · hash-chained ledger, verify in CI | Proves what was recorded, not that the work was good |
@@ -78,15 +78,17 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 | **[sentinel](https://github.com/t3hj/sentinel)** | Security ops prototype: risk scoring, evidence-backed detection, audit trail | TypeScript · React · Supabase |
 | **[portfolio-website](https://github.com/t3hj/portfolio-website)** | [Portfolio](https://t3hj.github.io/portfolio-website/) with [playable demos](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) and a [guestbook](https://t3hj.github.io/portfolio-website/guestbook.html) | HTML · CSS · JavaScript |
 
+**Open source:** 12 merged upstream PRs across other maintainers’ repositories (checked 28 Dec 2026).
+
 ## Currently exploring
 
 - **Agent tooling with receipts** — making AI-written code auditable by default, not by trust.
 - **Data freshness labelling** — every dashboard number carries its date; stale is shown, not hidden.
 - **Teaching as a design constraint** — if a 12-year-old can't follow the explanation, the README isn't done.
 
-## GitHub stats — as of 20 December 2026
+## GitHub stats — as of 28 December 2026
 
-_Stats checked 20 December 2026. Cards below update automatically; the dated figures in the tables above were verified on the dates shown._
+_Stats checked 28 December 2026. Cards below update automatically; the dated figures in the tables above were verified on the dates shown._
 
 ![Tehj's GitHub stats](https://github-readme-stats.vercel.app/api?username=t3hj&show_icons=true&theme=dark)
 
