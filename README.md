@@ -41,7 +41,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (18 Dec 2026) | Only 118 verified bottle photos (5.6%, 18 Dec 2026) — coverage is the bottleneck |
+| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (18 Dec 2026) | Only 135 verified bottle photos (6.4%, 31 Dec 2026) — coverage is the bottleneck |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, verified 18 Dec 2026 | Public data source, cached 60s |
 | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) ([code](https://github.com/t3hj/Champions-League-Analytics)) | Premier League data fresh (checked 18 Dec 2026) | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
 | [Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) | Marketplace Action, v0.1.0, CI green | Proves a record was not altered — not that claims are true |
