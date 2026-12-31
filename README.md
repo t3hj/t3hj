@@ -28,17 +28,17 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 | [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — live FPL data | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) — live dashboard |
 |---|---|---|
 | [![Sillage live app](assets/demo/sillage.gif)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.gif)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.gif)](https://t3hj.github.io/Champions-League-Analytics/) |
-| 2,098 scents · 206 brands · 579 guides (18 Dec 2026) · free | Load your team by entry ID | Freshness labelled, stale included |
+| 2,098 scents · 206 brands · 579 guides (18 Dec 2026) · free | Load your team by entry ID | Freshness labelled in the app, stale included |
 
 ![Proof board](assets/proof-board.svg)
 
-## Live right now
+## Projects, with their limits
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
 | [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (18 Dec 2026) | 134 verified bottle photos (31 Dec 2026) — coverage is the bottleneck |
-| [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, verified 18 Dec 2026 | Public data source, cached 60s |
-| [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) ([code](https://github.com/t3hj/Champions-League-Analytics)) | Premier League data fresh (checked 18 Dec 2026) | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
+| [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, last checked 18 Dec 2026 | Public data source, cached 60s |
+| [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) ([code](https://github.com/t3hj/Champions-League-Analytics)) | Premier League data, last checked 18 Dec 2026 | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
 | [Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) | Marketplace Action, v0.1.0 (CI badge below) | Proves a record was not altered — not that claims are true |
 | [Repo Shopfront Linter](https://github.com/marketplace/actions/check-repo-shopfront) | Marketplace Action · 27/27 tests, dogfood report in repo | Social-preview upload cannot be checked from a checkout |
 | [Sentinel](https://github.com/t3hj/sentinel) | Deterministic scoring, evidence per score | Paused prototype; demo needs sign-in |
