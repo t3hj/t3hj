@@ -1,0 +1,72 @@
+"""The proof boards are only as honest as status.json.
+
+A NaN score used to clamp to a full 100/100 bar and the weekly
+Action would have committed it; a string score crashed after the
+proof board had already been rewritten. These tests run the
+renderer against a throwaway copy so a refused update is shown
+to leave both published boards untouched.
+"""
+
+import json
+import pathlib
+import shutil
+import subprocess
+import tempfile
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+
+
+class RenderTest(unittest.TestCase):
+    def render(self, mutate):
+        tmp = pathlib.Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, tmp, ignore_errors=True)
+        shutil.copytree(ROOT / "scripts", tmp / "scripts")
+        shutil.copytree(ROOT / "assets", tmp / "assets")
+        status = json.loads((ROOT / "status.json").read_text())
+        mutate(status)
+        (tmp / "status.json").write_text(json.dumps(status))
+        before = {name: (tmp / "assets" / name).read_text()
+                  for name in ("proof-board.svg", "shopfront.svg")}
+        result = subprocess.run(
+            ["python3", str(tmp / "scripts" / "render.py")],
+            capture_output=True, text=True)
+        after = {name: (tmp / "assets" / name).read_text() for name in before}
+        return result, before, after
+
+    def test_current_status_renders(self):
+        result, _, after = self.render(lambda s: None)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn("134 verified bottle photos", after["proof-board.svg"])
+
+    def test_bad_scores_are_refused_and_boards_untouched(self):
+        for score in ("99", True, 99.6, -1, 101, None):
+            with self.subTest(score=score):
+                result, before, after = self.render(
+                    lambda s, score=score: s["shopfront"][0].update(score=score))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+
+    def test_nan_score_is_refused(self):
+        # json round-trips NaN as the bare token NaN, which is how
+        # a hand-edited status file would carry it.
+        result, before, after = self.render(
+            lambda s: s["shopfront"][0].update(score=float("nan")))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+
+    def test_overlong_rows_are_refused_instead_of_running_off_the_board(self):
+        for mutate in (
+            lambda s: s["projects"][0].update(proof="x" * 90),
+            lambda s: s["projects"][0].update(name="x" * 40),
+            lambda s: s["shopfront"][0].update(repo="x" * 40),
+            lambda s: s.update(updated="31 Dec 2026"),
+            lambda s: s["projects"][0].pop("proof"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
+
+
+if __name__ == "__main__":
+    unittest.main()
