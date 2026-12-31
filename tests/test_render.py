@@ -70,3 +70,28 @@ class RenderTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RenderHonestyTest(RenderTest):
+    def test_impossible_and_future_dates_are_refused(self):
+        for updated in ("2026-02-31", "2999-01-01"):
+            with self.subTest(updated=updated):
+                result, before, after = self.render(
+                    lambda s, updated=updated: s.update(updated=updated))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+
+    def test_sillage_figures_must_match_the_proof_line(self):
+        result, before, after = self.render(
+            lambda s: s["sillage"].update(scents=2098))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+
+    def test_repeated_rows_are_refused(self):
+        for mutate in (
+            lambda s: s["projects"].append(dict(s["projects"][0])),
+            lambda s: s["shopfront"].append(dict(s["shopfront"][0])),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

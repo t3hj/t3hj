@@ -1,4 +1,4 @@
-import json, pathlib, re, sys
+import datetime, json, pathlib, re, sys
 root = pathlib.Path(__file__).resolve().parents[1]
 s = json.loads((root / "status.json").read_text())
 
@@ -20,6 +20,14 @@ if not isinstance(s, dict):
 updated = s.get("updated")
 if not isinstance(updated, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
     fail("updated must be a YYYY-MM-DD date")
+try:
+    updated_date = datetime.date.fromisoformat(updated)
+except ValueError:
+    # Shape is not a date: 2026-02-31 printed on the board as the
+    # day the numbers were checked.
+    fail("updated must be a real calendar date")
+if updated_date > datetime.date.today():
+    fail("updated cannot be in the future")
 projects = s.get("projects")
 if not isinstance(projects, list) or not projects:
     fail("projects must be a non-empty list")
@@ -32,6 +40,25 @@ for p in projects:
         fail(f"project name must be 1-28 characters: {p.get('name')!r}")
     if not isinstance(p.get("proof"), str) or not p["proof"].strip() or len(p["proof"]) > 72:
         fail(f"proof for {p['name']} must be 1-72 characters")
+names = [p["name"] for p in projects]
+if len(set(names)) != len(names):
+    fail("project names must not repeat")
+# The Sillage numbers live twice: as figures and inside the proof
+# line. Editing one without the other published a board that
+# disagreed with itself, so they must agree before anything draws.
+sillage = s.get("sillage")
+if sillage is not None:
+    if not isinstance(sillage, dict):
+        fail("sillage must be an object")
+    for key in ("scents", "guides", "photos"):
+        value = sillage.get(key)
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            fail(f"sillage {key} must be a whole number: {value!r}")
+    proof = next((p["proof"] for p in projects if p["name"] == "Sillage"), "")
+    for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
+                          (sillage["photos"], "verified bottle photos")):
+        if f"{figure:,} {label}" not in proof:
+            fail(f"Sillage proof line does not carry {figure:,} {label}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
     fail("shopfront must be a non-empty list")
@@ -43,6 +70,9 @@ for r in shopfront:
     score = r.get("score")
     if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
         fail(f"score for {r['repo']} must be a whole number 0-100: {score!r}")
+repos = [r["repo"] for r in shopfront]
+if len(set(repos)) != len(repos):
+    fail("shopfront repos must not repeat")
 
 rows = ""
 board_h = max(410, 104 + len(projects) * 44 + 20)
