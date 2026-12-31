@@ -55,7 +55,7 @@ jobs:
 
 Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` · `pip install "git+https://github.com/t3hj/repo-shopfront-linter.git"` — both MIT, Python 3.10+, standard library only.
 
-## Live right now
+## Start here
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
