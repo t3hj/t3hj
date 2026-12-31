@@ -64,16 +64,6 @@ flowchart LR
 </details>
 
 <details>
-<summary><b>Job search, honestly</b></summary>
-
-500+ applications · 23+ processes progressed · 0 offers yet (17 Dec 2026).
-Assessments and interviews are sequenced before bed, deadlines tracked
-separately from sitting times. I would rather show the real funnel than a
-curated one — the same rule as the stale-data labels above.
-
-</details>
-
-<details>
 <summary><b>What I actually build with</b></summary>
 
 Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL /
