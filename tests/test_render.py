@@ -162,3 +162,17 @@ class RenderCrossCheckTest(RenderTest):
                     lambda s, proof=proof: s["projects"][1].update(proof=proof))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderSourceShapeTest(RenderTest):
+    def test_junk_status_and_url_are_refused(self):
+        for mutate in (
+            lambda s: s["projects"][0].update(url="javascript:alert(1)"),
+            lambda s: s["projects"][0].update(url="https://user:pass@example.com/"),
+            lambda s: s["projects"][0].update(url="https://exam\u200bple.com/"),
+            lambda s: s["projects"][0].update(status=42),
+            lambda s: s["projects"][0].pop("url"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

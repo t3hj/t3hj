@@ -1,4 +1,4 @@
-import datetime, json, pathlib, re, sys, unicodedata
+import datetime, json, pathlib, re, sys, unicodedata, urllib.parse
 root = pathlib.Path(__file__).resolve().parents[1]
 s = json.loads((root / "status.json").read_text())
 
@@ -87,6 +87,19 @@ for p in projects:
     # Proof column: x=330 to the board edge at 900, less a margin, 15px.
     if not isinstance(p.get("proof"), str) or not p["proof"].strip() or board_width(p["proof"], 15) is None or board_width(p["proof"], 15) > 546:
         fail(f"proof for {p['name']} must fit its column")
+    # Status and url are not drawn on the board, but status.json is
+    # the single source the README numbers are quoted from: a
+    # "javascript:" url or a junk status sitting in it is a claim
+    # waiting to be copied somewhere it does render.
+    if not isinstance(p.get("status"), str) or not p["status"].strip() \
+            or board_width(p["status"], 15) is None:
+        fail(f"status for {p['name']} must be plain text")
+    url = p.get("url")
+    parsed = urllib.parse.urlparse(url) if isinstance(url, str) else None
+    if parsed is None or parsed.scheme != "https" or not parsed.hostname \
+            or "." not in parsed.hostname or parsed.username or parsed.password \
+            or any(c.isspace() for c in url) or board_width(url, 15) is None:
+        fail(f"url for {p['name']} must be a plain https link: {url!r}")
 names = [p["name"].strip().casefold() for p in projects]
 if len(set(names)) != len(names):
     fail("project names must not repeat")
