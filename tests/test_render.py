@@ -87,6 +87,16 @@ class RenderHonestyTest(RenderTest):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(before, after)
 
+    def test_a_figure_inside_a_bigger_figure_is_not_a_match(self):
+        # 97 is inside 2,097, 87 inside 587 and 34 inside 134:
+        # each used to pass the proof-line check as a substring.
+        for key, value in (("scents", 97), ("guides", 87), ("photos", 34)):
+            with self.subTest(key=key):
+                result, before, after = self.render(
+                    lambda s, key=key, value=value: s["sillage"].update({key: value}))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+
     def test_wide_control_and_renamed_duplicate_rows_are_refused(self):
         for mutate in (
             # 20 wide glyphs are 40 columns on a 28-column board.

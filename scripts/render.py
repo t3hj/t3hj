@@ -66,7 +66,10 @@ if sillage is not None:
     proof = next((p["proof"] for p in projects if p["name"] == "Sillage"), "")
     for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
                           (sillage["photos"], "verified bottle photos")):
-        if f"{figure:,} {label}" not in proof:
+        # A substring is not the figure: 97 "matched" the 2,097 in
+        # the proof line, 87 the 587 and 34 the 134, so the board
+        # could disagree with itself while passing this check.
+        if not re.search(rf"(?<![\d,]){figure:,} {re.escape(label)}(?!\d)", proof):
             fail(f"Sillage proof line does not carry {figure:,} {label}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
