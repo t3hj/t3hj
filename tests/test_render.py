@@ -127,3 +127,19 @@ class RenderHonestyTest(RenderTest):
                     proof="2,097 scents" + mark + " · 587 guides · 134 verified bottle photos"))
             self.assertNotEqual(result.returncode, 0, repr(mark))
             self.assertEqual(before, after)
+
+
+class RenderWidthTest(RenderTest):
+    def test_capital_ws_do_not_fit_by_character_count(self):
+        # 28/72/30 characters passed the old column count and
+        # rendered at roughly twice the column width.
+        for mutate in (
+            lambda s: s["projects"][0].update(name="W" * 28),
+            lambda s: s["projects"][0].update(proof="W" * 72),
+            lambda s: s["shopfront"][0].update(repo="W" * 30),
+            lambda s: s["projects"][0].update(name="Sillage\u034f"),
+            lambda s: s["projects"][0].update(name="Sillage\U000e0020"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

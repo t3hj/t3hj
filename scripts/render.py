@@ -6,17 +6,46 @@ def esc(x):
     return (str(x).replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace(chr(34), "&quot;"))
 
-def board_width(text):
-    # Character count is not width: 28 wide glyphs run off a board
-    # sized for 28 narrow ones, and a control character or bidi
-    # override in a name breaks or reorders the SVG text.
-    # Invisible marks count too: zero-width, LRM/RLM, the Arabic
-    # letter mark, soft hyphen and BOM reorder or hide board text
-    # without taking any width the check above would notice.
-    if any(ord(c) < 32 or ord(c) == 127 or c in "\u00ad\u061c\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2060\u2066\u2067\u2068\u2069\ufeff" for c in text):
+def board_width(text, font_px, bold=False):
+    # Character count is not width, and neither is column count:
+    # the board is proportional text, so 28 capital Ws at 19px
+    # bold run to roughly twice the name column while 28 narrow
+    # letters fit, and 72 Ws run off the 900-wide board entirely.
+    # Estimate each glyph's share of an em and measure in pixels
+    # against the column the text is actually drawn in.
+    # A control character or bidi override in a name breaks or
+    # reorders the SVG text. Invisible marks count too: zero-width,
+    # LRM/RLM, the Arabic letter mark, soft hyphen and BOM reorder
+    # or hide board text without taking any width.
+    if any(ord(c) < 32 or ord(c) == 127 or c in "\u00ad\u034f\u061c\u180e\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2060\u2066\u2067\u2068\u2069\ufeff\ufff9\ufffa\ufffb"
+           or 0xe0001 <= ord(c) <= 0xe007f or 0xfe00 <= ord(c) <= 0xfe0f
+           for c in text):
         return None
-    return sum(2 if unicodedata.east_asian_width(c) in "WF" else
-               0 if unicodedata.combining(c) else 1 for c in text)
+    def share(c):
+        if unicodedata.combining(c):
+            return 0
+        if unicodedata.east_asian_width(c) in "WF":
+            return 1.0
+        if c == " ":
+            return 0.28
+        if c in "ilj":
+            return 0.28
+        if c in "ftr":
+            return 0.36
+        if c in "mw":
+            return 0.86
+        if c == "W":
+            return 0.96
+        if c == "M":
+            return 0.86
+        if c.isupper():
+            return 0.68
+        if c.isdigit():
+            return 0.56
+        if not c.isalnum():
+            return 0.32
+        return 0.52
+    return sum(share(c) for c in text) * font_px * (1.05 if bold else 1)
 
 def fail(message):
     # A bad status file must stop the weekly refresh, not publish
@@ -48,10 +77,12 @@ for p in projects:
         fail("each project must be an object")
     # Fixed columns, no wrapping: a long name or proof line runs
     # off the 900-wide board or into the next column, silently.
-    if not isinstance(p.get("name"), str) or not p["name"].strip() or board_width(p["name"]) is None or board_width(p["name"]) > 28:
-        fail(f"project name must be 1-28 characters wide: {p.get('name')!r}")
-    if not isinstance(p.get("proof"), str) or not p["proof"].strip() or board_width(p["proof"]) is None or board_width(p["proof"]) > 72:
-        fail(f"proof for {p['name']} must be 1-72 characters wide")
+    # Name column: x=62 to the proof column at x=330, 19px bold.
+    if not isinstance(p.get("name"), str) or not p["name"].strip() or board_width(p["name"], 19, bold=True) is None or board_width(p["name"], 19, bold=True) > 268:
+        fail(f"project name must fit its column: {p.get('name')!r}")
+    # Proof column: x=330 to the board edge at 900, less a margin, 15px.
+    if not isinstance(p.get("proof"), str) or not p["proof"].strip() or board_width(p["proof"], 15) is None or board_width(p["proof"], 15) > 546:
+        fail(f"proof for {p['name']} must fit its column")
 names = [p["name"].strip().casefold() for p in projects]
 if len(set(names)) != len(names):
     fail("project names must not repeat")
@@ -80,8 +111,9 @@ if not isinstance(shopfront, list) or not shopfront:
 for r in shopfront:
     if not isinstance(r, dict):
         fail("each shopfront row must be an object")
-    if not isinstance(r.get("repo"), str) or not r["repo"].strip() or board_width(r["repo"]) is None or board_width(r["repo"]) > 30:
-        fail(f"shopfront repo must be 1-30 characters wide: {r.get('repo')!r}")
+    # Repo column: x=36 to the bar at x=300, less a margin, 16px.
+    if not isinstance(r.get("repo"), str) or not r["repo"].strip() or board_width(r["repo"], 16) is None or board_width(r["repo"], 16) > 252:
+        fail(f"shopfront repo must fit its column: {r.get('repo')!r}")
     score = r.get("score")
     if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
         fail(f"score for {r['repo']} must be a whole number 0-100: {score!r}")
