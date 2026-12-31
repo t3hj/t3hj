@@ -53,17 +53,16 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 <details>
 <summary><b>How this profile updates itself</b></summary>
 
-`status.json` is the single source. `scripts/render.py` redraws the proof board
-and shopfront scores from it. A scheduled Action reruns the linter on my own
-repos and commits only when a score or status actually changes — no daily
-noise commits, no contribution-graph farming.
+`status.json` is the single source, updated by hand when a number is
+rechecked. `scripts/render.py` redraws the proof board and shopfront
+scores from it, and a weekly Action reruns that renderer and commits
+only if the boards changed. It does not recheck the numbers itself.
 
 ```mermaid
 flowchart LR
   A[status.json] --> B[render.py]
   B --> C[proof-board.svg]
   B --> D[shopfront.svg]
-  E[Shopfront Linter] --> A
   F[Agent Receipts] --> G[hash-chained record]
 ```
 
