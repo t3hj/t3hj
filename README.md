@@ -78,6 +78,12 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 | **[sentinel](https://github.com/t3hj/sentinel)** | Security ops prototype: risk scoring, evidence-backed detection, audit trail | TypeScript · React · Supabase |
 | **[portfolio-website](https://github.com/t3hj/portfolio-website)** | [Portfolio](https://t3hj.github.io/portfolio-website/) with [playable demos](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) and a [guestbook](https://t3hj.github.io/portfolio-website/guestbook.html) | HTML · CSS · JavaScript |
 
+### Also built
+
+- **Local Lens** — report a local issue from a photo; the form fills in the details and location for you. [Code](https://github.com/t3hj/Local-Lens). The hosted app sleeps when idle, so it can take a moment to wake.
+- **RoboThink register** — class register and student progress tracking for my teaching sessions. Private repository, so there is no code link.
+- **Digital wardrobe** and **Dot Leader** — a wardrobe app and a menu scanner I am building privately. No public code links while they are private.
+
 **Open source:** 12 merged upstream PRs across other maintainers’ repositories (checked 28 Dec 2026).
 
 ## Currently exploring
