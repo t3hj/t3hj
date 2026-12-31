@@ -87,6 +87,21 @@ class RenderHonestyTest(RenderTest):
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(before, after)
 
+    def test_wide_control_and_renamed_duplicate_rows_are_refused(self):
+        for mutate in (
+            # 20 wide glyphs are 40 columns on a 28-column board.
+            lambda s: s["projects"][0].update(name="香" * 20),
+            lambda s: s["projects"][0].update(proof="fine\nnext line"),
+            lambda s: s["projects"][0].update(name="Sillage\u202e"),
+            lambda s: s["projects"].append(
+                dict(s["projects"][0], name=" sillage ")),
+            lambda s: s["shopfront"].append(
+                dict(s["shopfront"][0], repo="AGENT-RECEIPTS")),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
+
     def test_repeated_rows_are_refused(self):
         for mutate in (
             lambda s: s["projects"].append(dict(s["projects"][0])),

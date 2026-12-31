@@ -1,10 +1,19 @@
-import datetime, json, pathlib, re, sys
+import datetime, json, pathlib, re, sys, unicodedata
 root = pathlib.Path(__file__).resolve().parents[1]
 s = json.loads((root / "status.json").read_text())
 
 def esc(x):
     return (str(x).replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace(chr(34), "&quot;"))
+
+def board_width(text):
+    # Character count is not width: 28 wide glyphs run off a board
+    # sized for 28 narrow ones, and a control character or bidi
+    # override in a name breaks or reorders the SVG text.
+    if any(ord(c) < 32 or ord(c) == 127 or c in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069" for c in text):
+        return None
+    return sum(2 if unicodedata.east_asian_width(c) in "WF" else
+               0 if unicodedata.combining(c) else 1 for c in text)
 
 def fail(message):
     # A bad status file must stop the weekly refresh, not publish
@@ -36,11 +45,11 @@ for p in projects:
         fail("each project must be an object")
     # Fixed columns, no wrapping: a long name or proof line runs
     # off the 900-wide board or into the next column, silently.
-    if not isinstance(p.get("name"), str) or not p["name"].strip() or len(p["name"]) > 28:
-        fail(f"project name must be 1-28 characters: {p.get('name')!r}")
-    if not isinstance(p.get("proof"), str) or not p["proof"].strip() or len(p["proof"]) > 72:
-        fail(f"proof for {p['name']} must be 1-72 characters")
-names = [p["name"] for p in projects]
+    if not isinstance(p.get("name"), str) or not p["name"].strip() or board_width(p["name"]) is None or board_width(p["name"]) > 28:
+        fail(f"project name must be 1-28 characters wide: {p.get('name')!r}")
+    if not isinstance(p.get("proof"), str) or not p["proof"].strip() or board_width(p["proof"]) is None or board_width(p["proof"]) > 72:
+        fail(f"proof for {p['name']} must be 1-72 characters wide")
+names = [p["name"].strip().casefold() for p in projects]
 if len(set(names)) != len(names):
     fail("project names must not repeat")
 # The Sillage numbers live twice: as figures and inside the proof
@@ -65,12 +74,12 @@ if not isinstance(shopfront, list) or not shopfront:
 for r in shopfront:
     if not isinstance(r, dict):
         fail("each shopfront row must be an object")
-    if not isinstance(r.get("repo"), str) or not r["repo"].strip() or len(r["repo"]) > 30:
-        fail(f"shopfront repo must be 1-30 characters: {r.get('repo')!r}")
+    if not isinstance(r.get("repo"), str) or not r["repo"].strip() or board_width(r["repo"]) is None or board_width(r["repo"]) > 30:
+        fail(f"shopfront repo must be 1-30 characters wide: {r.get('repo')!r}")
     score = r.get("score")
     if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
         fail(f"score for {r['repo']} must be a whole number 0-100: {score!r}")
-repos = [r["repo"] for r in shopfront]
+repos = [r["repo"].strip().casefold() for r in shopfront]
 if len(set(repos)) != len(repos):
     fail("shopfront repos must not repeat")
 
