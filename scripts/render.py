@@ -1,7 +1,7 @@
 import json, pathlib
 root=pathlib.Path(__file__).resolve().parents[1]
 s=json.loads((root/"status.json").read_text())
-def esc(x): return str(x).replace("&","&amp;").replace("<","&lt;")
+def esc(x): return str(x).replace("&","&amp;").replace("<","&lt;").replace(">","&gt;").replace(chr(34),"&quot;")
 rows=""
 board_h=max(410,104+len(s["projects"])*44+20)
 for i,p in enumerate(s["projects"]):
