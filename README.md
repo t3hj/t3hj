@@ -15,7 +15,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 **Pick your door:** hiring → [portfolio](https://t3hj.github.io/portfolio-website/) + the live table below · developer → [try the proof tools](#try-the-proof-tools) in your own repo · just curious → open [Sillage](https://t3hj.github.io/Sillage/) and search a fragrance you own.
 
-**Now (Dec 2026):** shipping the two Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
+**Now (Dec 2026):** maintaining the two published Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
 
 **30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
@@ -36,7 +36,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (18 Dec 2026) | 134 verified bottle photos (31 Dec 2026) — coverage is the bottleneck |
+| [Sillage](https://t3hj.github.io/Sillage/) — JavaScript PWA | 2,098 scents · 206 brands · 579 guides (18 Dec 2026) | 134 verified bottle photos (31 Dec 2026) — coverage is the bottleneck |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, last checked 18 Dec 2026 | Public data source, cached 60s |
 | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) ([code](https://github.com/t3hj/Champions-League-Analytics)) | Premier League data, last checked 18 Dec 2026 | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
 | [Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) | Marketplace Action, v0.1.0 (CI badge below) | Proves a record was not altered — not that claims are true |
