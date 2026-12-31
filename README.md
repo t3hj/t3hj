@@ -59,20 +59,20 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (checked 28 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
+| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides · 135 verified bottle photos (checked 31 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Live FPL API data, entry-ID team load, captain/transfer logic | Snapshot fallbacks when the FPL API is down, labelled as such |
-| [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [repo](https://github.com/t3hj/Champions-League-Analytics) — best XIs in six formations, captain pick, 36 clubs | Projected points, not guarantees; freshness labelled |
-| [agent-receipts](https://github.com/t3hj/agent-receipts) | [Marketplace](https://github.com/marketplace/actions/agent-receipts) · hash-chained ledger, verify in CI | Proves what was recorded, not that the work was good |
-| [repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter) | [Marketplace](https://github.com/marketplace/actions/repo-shopfront-linter) · README/metadata/stale-claim checks, text/JSON/Markdown output | Lints the shopfront, not the code behind it |
+| [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [repo](https://github.com/t3hj/Champions-League-Analytics) — best XIs in six formations, captain pick, 36 clubs | Projected points, not guarantees; stale injury data labelled on the dashboard |
+| [agent-receipts](https://github.com/t3hj/agent-receipts) | [Marketplace](https://github.com/marketplace/actions/verify-agent-receipts) · hash-chained ledger, verify in CI | Proves what was recorded, not that the work was good |
+| [repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter) | [Marketplace](https://github.com/marketplace/actions/check-repo-shopfront) · README/metadata/stale-claim checks, text/JSON/Markdown output | Lints the shopfront, not the code behind it |
 | [sentinel](https://github.com/t3hj/sentinel) | Deterministic 0–100 risk scoring, human-approved simulated remediation, audit trail | Prototype with simulated remediation — no live infrastructure touched |
 
 ## Featured projects
 
 | Project | What it is | Stack |
 |---|---|---|
-| **[Sillage](https://github.com/t3hj/Sillage)** | Fragrance wardrobe: catalogue, weather-aware picks, layering, wear log | React · TypeScript · Supabase |
+| **[Sillage](https://github.com/t3hj/Sillage)** | Fragrance wardrobe: catalogue, weather-aware picks, layering, wear log | JavaScript · Supabase |
 | **[FPL Scout](https://github.com/t3hj/FPL-Scout)** | FPL dashboard: form, fixtures, value, transfers, captain picks | Python · TypeScript |
-| **[Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics)** | [Live UCL Fantasy XI dashboard](https://t3hj.github.io/Champions-League-Analytics/): projected points, best XIs, injury-aware rankings | Python · TypeScript |
+| **[Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics)** | [Live UCL Fantasy XI dashboard](https://t3hj.github.io/Champions-League-Analytics/): projected points, best XIs, injury-aware rankings | Python · JavaScript |
 | **[agent-receipts](https://github.com/t3hj/agent-receipts)** | Tamper-evident proof ledger for coding-agent work | Python · GitHub Action |
 | **[repo-shopfront-linter](https://github.com/t3hj/repo-shopfront-linter)** | README/description/topics/licence/social-preview lint | Python · GitHub Action |
 | **[sentinel](https://github.com/t3hj/sentinel)** | Security ops prototype: risk scoring, evidence-backed detection, audit trail | TypeScript · React · Supabase |
