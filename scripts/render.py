@@ -131,6 +131,38 @@ repos = [r["repo"].strip().casefold() for r in shopfront]
 if len(set(repos)) != len(repos):
     fail("shopfront repos must not repeat")
 
+# The scores live twice too: as rows and quoted inside proof lines
+# ("shopfront 99/100", "dogfood 99/100"). Editing a row without the
+# proof published a board whose two halves disagreed, the same
+# fault the Sillage figures are already checked for.
+scores = {r["repo"].strip().casefold(): r["score"] for r in shopfront}
+for p in projects:
+    quoted = re.findall(r"(?<![\d,])(\d{1,3})/100(?!\d)", p["proof"])
+    if not quoted:
+        continue
+    slug = re.sub(r"[^a-z0-9]+", "-", p["name"].strip().casefold()).strip("-")
+    if slug not in scores:
+        fail(f"{p['name']} quotes a /100 score with no shopfront row behind it")
+    for figure in quoted:
+        if int(figure) != scores[slug]:
+            fail(f"{p['name']} proof quotes {figure}/100 but its shopfront row says {scores[slug]}/100")
+# A dated row keeps its own date, but no row can have been checked
+# after the board was updated: "last checked 18 Dec 2027" beside an
+# updated stamp of 2026 printed a check that had not happened.
+months = {name: i for i, name in enumerate(
+    ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
+     "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), start=1)}
+for p in projects:
+    for day, month, year in re.findall(
+            r"(?<![\d])(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d{4})(?!\d)",
+            p["proof"]):
+        try:
+            checked = datetime.date(int(year), months[month], int(day))
+        except ValueError:
+            fail(f"{p['name']} proof carries a date that never existed: {day} {month} {year}")
+        if checked > updated_date:
+            fail(f"{p['name']} proof was checked {checked} after the board was updated {updated_date}")
+
 rows = ""
 board_h = max(410, 104 + len(projects) * 44 + 20)
 for i, p in enumerate(projects):

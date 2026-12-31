@@ -145,3 +145,20 @@ class RenderWidthTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+
+class RenderCrossCheckTest(RenderTest):
+    def test_shopfront_row_and_proof_quote_must_agree(self):
+        result, before, after = self.render(
+            lambda s: s["shopfront"][0].update(score=50))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+
+    def test_a_proof_date_after_the_update_is_refused(self):
+        for proof in ("team load last checked 18 Dec 2027",
+                      "team load last checked 31 Feb 2026"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
