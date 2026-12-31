@@ -9,7 +9,7 @@
 
 **Stack:** Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL/Supabase · Docker · GitHub Actions
 
-> Fragrance wardrobe with 2,098 scents, football analytics, and two GitHub Marketplace tools — every number below is dated and checkable, including the limits.
+> Fragrance wardrobe with 2,098 scents, football analytics, and two GitHub Marketplace tools — the numbers below are dated where they can go stale, and checkable, including the limits.
 
 By day I teach robotics and coding as a Master Instructor — 500+ students, which is where the "explain it plainly, then prove it" habit comes from. The projects below started as my own problems: a fragrance wardrobe I actually use daily, FPL transfers I kept doing in a spreadsheet, and agent work I wanted receipts for.
 
@@ -19,12 +19,21 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 **30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
+**Try a proof tool in under two minutes:**
+
+```yaml
+- uses: t3hj/agent-receipts@v1
+- uses: t3hj/repo-shopfront-linter@v1
+```
+
+**Something to play with:** [Snake](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) · [Rock Paper Scissors](https://t3hj.github.io/portfolio-website/demos/RockPaperScissorsGUI/) · [leave a doodle in the guestbook](https://t3hj.github.io/portfolio-website/guestbook.html)
+
 ## See it — don't take my word for it
 
-| [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — live FPL data | [Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics) |
+| [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — live FPL data | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) — live dashboard |
 |---|---|---|
-| [![Sillage live app](assets/demo/sillage.jpg)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.jpg)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.jpg)](https://github.com/t3hj/Champions-League-Analytics) |
-| 2,098 scents · 579 guides · free | Load your team by entry ID | Freshness labelled, stale included |
+| [![Sillage live app](assets/demo/sillage.gif)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.gif)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.gif)](https://t3hj.github.io/Champions-League-Analytics/) |
+| 2,098 scents · 206 brands · 579 guides (18 Dec 2026) · free | Load your team by entry ID | Freshness labelled, stale included |
 
 ![Proof board](assets/proof-board.svg)
 
@@ -32,9 +41,9 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides | Only 118 verified bottle photos (5.6%) — coverage is the bottleneck |
+| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides (18 Dec 2026) | Only 118 verified bottle photos (5.6%, 18 Dec 2026) — coverage is the bottleneck |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, verified 18 Dec 2026 | Public data source, cached 60s |
-| [Champions League Analytics](https://github.com/t3hj/Champions-League-Analytics) | Premier League data fresh | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
+| [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) ([code](https://github.com/t3hj/Champions-League-Analytics)) | Premier League data fresh (checked 18 Dec 2026) | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
 | [Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) | Marketplace Action, v0.1.0, CI green | Proves a record was not altered — not that claims are true |
 | [Repo Shopfront Linter](https://github.com/t3hj/repo-shopfront-linter) | 14/14 tests, dogfood report in repo | Social-preview upload cannot be checked from a checkout |
 | [Sentinel](https://github.com/t3hj/sentinel) | Deterministic scoring, evidence per score | Prototype; demo needs sign-in |
@@ -82,6 +91,10 @@ small verified fixes only. I do not trade stars or follows.
 </details>
 
 ## Try the proof tools
+
+| Agent Receipts — record, verify, tamper fails | Repo Shopfront Linter — 41/100 to 99/100 |
+|---|---|
+| ![Agent Receipts demo](assets/demo/agent-receipts.gif) | ![Repo Shopfront Linter demo](assets/demo/shopfront.gif) |
 
 [![Agent Receipts CI](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml)
 [![Repo Shopfront Linter CI](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml)
