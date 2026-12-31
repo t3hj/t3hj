@@ -19,12 +19,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 **30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
-**Try a proof tool in under two minutes:**
-
-```yaml
-- uses: t3hj/agent-receipts@v1
-- uses: t3hj/repo-shopfront-linter@v1
-```
+**Try a proof tool:** install from the Marketplace page, which shows the exact current version line — [Verify Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) · [Check Repo Shopfront](https://github.com/marketplace/actions/check-repo-shopfront).
 
 **Something to play with:** [Snake](https://t3hj.github.io/portfolio-website/demos/SnakeGame/) · [Rock Paper Scissors](https://t3hj.github.io/portfolio-website/demos/RockPaperScissorsGUI/) · [leave a doodle in the guestbook](https://t3hj.github.io/portfolio-website/guestbook.html)
 
@@ -98,12 +93,7 @@ small verified fixes only. I do not trade stars or follows.
 [![Agent Receipts CI](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/agent-receipts/actions/workflows/ci.yml)
 [![Repo Shopfront Linter CI](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml/badge.svg)](https://github.com/t3hj/repo-shopfront-linter/actions/workflows/ci.yml)
 
-```yaml
-- uses: t3hj/agent-receipts@v1
-- uses: t3hj/repo-shopfront-linter@v1
-```
-
-Both are live on the GitHub Marketplace: [Verify Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) · [Check Repo Shopfront](https://github.com/marketplace/actions/check-repo-shopfront). If one saves you time, a star on that repo helps the next person find it — no trades, no follow-for-follow.
+Both are live on the GitHub Marketplace, and each listing shows the exact current version line to copy: [Verify Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) · [Check Repo Shopfront](https://github.com/marketplace/actions/check-repo-shopfront). If one saves you time, a star on that repo helps the next person find it — no trades, no follow-for-follow.
 
 **Merged upstream, small verified fixes (six of the 12, linked):** [repowise #7534](https://github.com/repowise-dev/repowise/pull/7534) · [Nauro #855](https://github.com/Nauro-AI/nauro/pull/855) · [OpsiMate #1528](https://github.com/OpsiMate/OpsiMate/pull/1528) · [algo-solutions #566](https://github.com/Huerte/algo-solutions/pull/566) · [autoxgb #183](https://github.com/esploro-group/autoxgb/pull/183) · [bondfoundry #134](https://github.com/esploro-group/bondfoundry/pull/134)
 
