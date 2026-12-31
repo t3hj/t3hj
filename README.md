@@ -13,7 +13,7 @@
 
 By day I teach robotics and coding as a Master Instructor — 500+ students, which is where the "explain it plainly, then prove it" habit comes from. The projects below started as my own problems: a fragrance wardrobe I actually use daily, FPL transfers I kept doing in a spreadsheet, and agent work I wanted receipts for.
 
-**Pick your door:** hiring → [portfolio](https://t3hj.github.io/portfolio-website/) + the live table below · developer → [try the proof tools](#try-the-proof-tools) in your own repo · just curious → open [Sillage](https://t3hj.github.io/Sillage/) and search a fragrance you own.
+**Pick your door:** hiring → [portfolio](https://t3hj.github.io/portfolio-website/) + the project table below · developer → [try the proof tools](#try-the-proof-tools) in your own repo · just curious → open [Sillage](https://t3hj.github.io/Sillage/) and search a fragrance you own.
 
 **Now (Dec 2026):** maintaining the two published Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
 
@@ -44,6 +44,8 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 | [Sentinel](https://github.com/t3hj/sentinel) | Deterministic scoring, evidence per score | Paused prototype; demo needs sign-in |
 
 ![Shopfront scores](assets/shopfront.svg)
+
+Shopfront scores above are undated snapshots from my own linter — a self-check, not an outside grade. Recheck a repo before quoting its score.
 
 <details>
 <summary><b>How this profile updates itself</b></summary>
