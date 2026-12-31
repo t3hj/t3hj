@@ -59,7 +59,7 @@ Prefer the CLIs? `pip install "git+https://github.com/t3hj/agent-receipts.git"` 
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides · 134 verified bottle photos (checked 31 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
+| [Sillage](https://t3hj.github.io/Sillage/) | 2,098 scents · 206 brands · 579 guides · 135 verified bottle photos (checked 31 Dec 2026) | Static app + Supabase accounts; bottle photos still growing |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Live FPL API data, entry-ID team load, captain/transfer logic | Snapshot fallbacks when the FPL API is down, labelled as such |
 | [UCL Fantasy XI](https://t3hj.github.io/Champions-League-Analytics/) | [Live dashboard](https://t3hj.github.io/Champions-League-Analytics/) · [repo](https://github.com/t3hj/Champions-League-Analytics) — best XIs in six formations, captain pick, 36 clubs | Projected points, not guarantees; stale injury data labelled on the dashboard |
 | [agent-receipts](https://github.com/t3hj/agent-receipts) | [Marketplace](https://github.com/marketplace/actions/verify-agent-receipts) · hash-chained ledger, verify in CI | Proves what was recorded, not that the work was good |
