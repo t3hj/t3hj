@@ -10,7 +10,10 @@ def board_width(text):
     # Character count is not width: 28 wide glyphs run off a board
     # sized for 28 narrow ones, and a control character or bidi
     # override in a name breaks or reorders the SVG text.
-    if any(ord(c) < 32 or ord(c) == 127 or c in "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069" for c in text):
+    # Invisible marks count too: zero-width, LRM/RLM, the Arabic
+    # letter mark, soft hyphen and BOM reorder or hide board text
+    # without taking any width the check above would notice.
+    if any(ord(c) < 32 or ord(c) == 127 or c in "\u00ad\u061c\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2060\u2066\u2067\u2068\u2069\ufeff" for c in text):
         return None
     return sum(2 if unicodedata.east_asian_width(c) in "WF" else
                0 if unicodedata.combining(c) else 1 for c in text)

@@ -120,3 +120,10 @@ class RenderHonestyTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+    def test_invisible_marks_are_refused(self):
+        for mark in ("\u200b", "\u200e", "\u061c", "\ufeff"):
+            result, before, after = self.render(
+                lambda s, mark=mark: s["projects"][0].update(
+                    proof="2,097 scents" + mark + " · 587 guides · 134 verified bottle photos"))
+            self.assertNotEqual(result.returncode, 0, repr(mark))
+            self.assertEqual(before, after)
