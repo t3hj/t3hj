@@ -69,6 +69,10 @@ except ValueError:
     fail("updated must be a real calendar date")
 if updated_date > datetime.date.today():
     fail("updated cannot be in the future")
+if updated_date < datetime.date(2000, 1, 1):
+    # A stamp from 1900 printed on the board as the day the
+    # numbers were checked; it is corrupt data, not a check date.
+    fail("updated cannot predate the projects it describes")
 projects = s.get("projects")
 if not isinstance(projects, list) or not projects:
     fail("projects must be a non-empty list")
@@ -97,6 +101,12 @@ if sillage is not None:
         value = sillage.get(key)
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
             fail(f"sillage {key} must be a whole number: {value!r}")
+    # Brands is carried but not rendered; a junk value still must
+    # not sit in the single source waiting to be quoted.
+    if "brands" in sillage:
+        value = sillage["brands"]
+        if isinstance(value, bool) or not isinstance(value, int) or value < 0:
+            fail(f"sillage brands must be a whole number: {value!r}")
     proof = next((p["proof"] for p in projects if p["name"] == "Sillage"), "")
     for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
                           (sillage["photos"], "verified bottle photos")):

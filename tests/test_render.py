@@ -139,6 +139,8 @@ class RenderWidthTest(RenderTest):
             lambda s: s["shopfront"][0].update(repo="W" * 30),
             lambda s: s["projects"][0].update(name="Sillage\u034f"),
             lambda s: s["projects"][0].update(name="Sillage\U000e0020"),
+            lambda s: s.update(updated="1900-01-01"),
+            lambda s: s["sillage"].update(brands="206"),
         ):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
