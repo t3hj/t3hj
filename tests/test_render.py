@@ -462,3 +462,20 @@ class RenderRound42HostTest(RenderTest):
                     lambda s, url=url: s["projects"][0].update(url=url))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderRound43FiguresTest(RenderTest):
+    def test_symbol_separated_and_over_figures_must_agree(self):
+        for mutate in (
+            lambda s: s["projects"][1].update(proof="scents / 2,098"),
+            lambda s: s["projects"][1].update(proof="scents | 2,098"),
+            lambda s: s["projects"][1].update(proof="scents \u2192 2,098"),
+            lambda s: s["projects"][1].update(proof="scents [2,098]"),
+            lambda s: s["projects"][1].update(proof="2,098 / scents"),
+            lambda s: s["projects"][1].update(proof="over 2,097 scents"),
+            lambda s: s["projects"][1].update(proof="more than 2,097 scents"),
+            lambda s: s["projects"][3].update(proof="shopfront | 100"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

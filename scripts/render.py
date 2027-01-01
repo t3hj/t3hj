@@ -235,17 +235,23 @@ if sillage is not None:
                 # Hyphenated and label-first spellings are the same
                 # claim: "2,098-scents" and "scents: 2,098" printed
                 # beside the right figure and passed.
+                # A slash, pipe or arrow between figure and label,
+                # and "over" before the right figure, are the same
+                # claim again: "scents / 2,098" and "over 2,097
+                # scents" printed beside the right figure and
+                # passed, the second claiming more than it.
                 quoted = re.findall(
-                    rf"(?<![\d,])({number})(\+?)[\s-]+(?:of\s+)?{label}(?!\d)", p[field],
+                    rf"(?<![\d,])((?:over|more than)\s+)?({number})(\+?)"
+                    rf"(?:[\s-]+|\s*[/|\u2192]\s*)(?:of\s+)?{label}(?!\d)", p[field],
                     re.IGNORECASE)
                 # A dash or bracket after the label is the colon
                 # again: "scents \u2014 2,098" and "scents (2,098)"
                 # printed beside the right figure and passed.
-                quoted += re.findall(
-                    rf"\b{label}\s*(?:[:=\u2014\u2013-]\s*|\(\s*)?({number})(\+?)(?!\d)", p[field],
-                    re.IGNORECASE)
-                for value, plus in quoted:
-                    if plus or int(re.sub(r"[^\d]", "", value)) != figure:
+                quoted += [(None, value, plus) for value, plus in re.findall(
+                    rf"\b{label}\s*(?:[:=\u2014\u2013/\|\u2192-]\s*|[(\[]\s*)?({number})(\+?)(?!\d)", p[field],
+                    re.IGNORECASE)]
+                for over, value, plus in quoted:
+                    if over or plus or int(re.sub(r"[^\d]", "", value)) != figure:
                         fail(f"{p['name']} {field} quotes {value}{plus} beside {label} but the figure is {figure:,}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
@@ -283,7 +289,7 @@ for p in projects:
                for figure in re.findall(
                    # "score of 100", "scored 100" and "shopfront
                    # \u2014 100" are the bare score in other words.
-                   r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013-]\s*)?(?:of\s+)?(\d{1,3})(?:\s*(?:%|percent\b)|(?![\d/]))",
+                   r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?(?:of\s+)?(\d{1,3})(?:\s*(?:%|percent\b)|(?![\d/]))",
                    p[field], re.IGNORECASE)]
     if not quoted:
         continue
