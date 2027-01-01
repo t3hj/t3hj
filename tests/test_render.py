@@ -508,3 +508,19 @@ class RenderRound43HostTest(RenderTest):
                     lambda s, url=url: s["projects"][0].update(url=url))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderRound44FiguresTest(RenderTest):
+    def test_qualified_and_total_figures_must_agree(self):
+        for mutate in (
+            lambda s: s["projects"][1].update(proof="nearly 2,097 scents"),
+            lambda s: s["projects"][1].update(proof="almost 2,097 scents"),
+            lambda s: s["projects"][1].update(proof="approx 2,097 scents"),
+            lambda s: s["projects"][1].update(proof="scents ~ 2,098"),
+            lambda s: s["projects"][1].update(proof="2,098 total scents"),
+            lambda s: s["projects"][1].update(proof="scents total 2,098"),
+            lambda s: s["projects"][1].update(proof="photos of bottles: 135"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

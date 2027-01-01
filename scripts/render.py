@@ -234,7 +234,7 @@ if sillage is not None:
     number = r"\d{1,3}(?:[,.\uff0c\u00a0\u2009\u202f '_\u2019]\d{3})+|\d[\d,]*"
     for figure, label in ((sillage["scents"], r"(?:scents?|fragrances?|perfumes?)"),
                           (sillage["guides"], r"(?:fragrance )?guides?"),
-                          (sillage["photos"], r"(?:verified )?(?:bottle )?photos?")):
+                          (sillage["photos"], r"(?:verified )?(?:bottle )?photos?(?: of bottles)?")):
         for p in projects:
             for field in ("name", "status", "proof"):
                 # Hyphenated and label-first spellings are the same
@@ -246,14 +246,19 @@ if sillage is not None:
                 # scents" printed beside the right figure and
                 # passed, the second claiming more than it.
                 quoted = re.findall(
-                    rf"(?<![\d,])((?:over|more than)\s+)?({number})(\+?)"
-                    rf"(?:[\s-]+|\s*[/|\u2192]\s*)(?:of\s+)?{label}(?!\d)", p[field],
+                    rf"(?<![\d,])((?:over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s*)?({number})(\+?)"
+                    rf"(?:[\s-]+|\s*[/|\u2192]\s*)(?:total[\s-]+)?(?:of\s+)?{label}(?!\d)", p[field],
                     re.IGNORECASE)
+                # A qualifier is a claim about the figure too:
+                # "nearly 2,097 scents" and "approx 2,097 scents"
+                # printed beside the exact figure and passed, as
+                # did "scents ~ 2,098", "2,098 total scents" and
+                # "photos of bottles: 135".
                 # A dash or bracket after the label is the colon
                 # again: "scents \u2014 2,098" and "scents (2,098)"
                 # printed beside the right figure and passed.
                 quoted += [(None, value, plus) for value, plus in re.findall(
-                    rf"\b{label}\s*(?:[:=\u2014\u2013/\|\u2192-]\s*|[(\[]\s*)?({number})(\+?)(?!\d)", p[field],
+                    rf"\b{label}\s*(?:total\s*)?(?:[:=\u2014\u2013/\|\u2192~-]\s*|[(\[]\s*)?({number})(\+?)(?!\d)", p[field],
                     re.IGNORECASE)]
                 for over, value, plus in quoted:
                     if over or plus or int(re.sub(r"[^\d]", "", value)) != figure:
