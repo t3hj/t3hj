@@ -256,6 +256,12 @@ for p in projects:
     quoted = [figure for field in ("name", "status", "proof")
               for figure in re.findall(
                   r"(?<![\d,])(\d{1,3})(?:\s*/\s*|\s+out of\s+)100(?!\d)", p[field])]
+    # A percent beside the score's own label is the same quote:
+    # "shopfront 100%" printed beside a 99/100 row and passed.
+    quoted += [figure for field in ("name", "status", "proof")
+               for figure in re.findall(
+                   r"\b(?:shopfront|dogfood|score)\s*[:=]?\s*(\d{1,3})\s*(?:%|percent\b)",
+                   p[field], re.IGNORECASE)]
     if not quoted:
         continue
     slug = re.sub(r"[^a-z0-9]+", "-", p["name"].strip().casefold()).strip("-")
@@ -264,12 +270,15 @@ for p in projects:
     for figure in quoted:
         if int(figure) != scores[slug]:
             fail(f"{p['name']} quotes {figure}/100 but its shopfront row says {scores[slug]}/100")
+# "Sept" is September too: "18 Sept 2027" printed a future
+# check the "Sep" spelling was refused for.
 # A dated row keeps its own date, but no row can have been checked
 # after the board was updated: "last checked 18 Dec 2027" beside an
 # updated stamp of 2026 printed a check that had not happened.
 months = {name: i for i, name in enumerate(
     ("Jan", "Feb", "Mar", "Apr", "May", "Jun",
      "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"), start=1)}
+months["Sept"] = 9
 months.update({name: i for i, name in enumerate(
     ("January", "February", "March", "April", "May", "June",
      "July", "August", "September", "October", "November", "December"), start=1)})

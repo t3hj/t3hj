@@ -375,3 +375,15 @@ class RenderRenamedRowTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+class RenderSeptPercentTest(RenderTest):
+    def test_sept_and_percent_scores_are_claims_too(self):
+        for mutate in (
+            lambda s: s["projects"][1].update(proof="checked 18 Sept 2027"),
+            lambda s: s["projects"][1].update(proof="checked Sept. 18, 2027"),
+            lambda s: s["projects"][3].update(proof="v0.1.0 · shopfront 100%"),
+            lambda s: s["projects"][3].update(proof="v0.1.0 · score: 100 percent"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
