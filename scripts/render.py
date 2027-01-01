@@ -25,6 +25,15 @@ LOOKALIKES = str.maketrans({
     "\u0396": "Z",
 })
 
+# Superscript and subscript digits are digits: "\u00b2\u2070\u2079\u2078 scents"
+# printed beside the exact figure and passed every check.
+DIGIT_FOLD = str.maketrans({
+    "\u2070": "0", "\u00b9": "1", "\u00b2": "2", "\u00b3": "3", "\u2074": "4",
+    "\u2075": "5", "\u2076": "6", "\u2077": "7", "\u2078": "8", "\u2079": "9",
+    "\u2080": "0", "\u2081": "1", "\u2082": "2", "\u2083": "3", "\u2084": "4",
+    "\u2085": "5", "\u2086": "6", "\u2087": "7", "\u2088": "8", "\u2089": "9",
+})
+
 def fold_name(name):
     return unicodedata.normalize(
         "NFKC", name.strip()).translate(LOOKALIKES).casefold()
@@ -260,9 +269,13 @@ if sillage is not None:
     # the same figure: "2,098 SCENTS" printed beside the right
     # figure unchecked, and "2_097 scents" was refused as 97.
     number = r"\d{1,3}(?:[,.\uff0c\u00a0\u2009\u202f '_\u2019]\d{3})+|\d[\d,]*"
-    for figure, label in ((sillage["scents"], r"(?:scents?|fragrances?|perfumes?)"),
-                          (sillage["guides"], r"(?:fragrance )?guides?"),
-                          (sillage["photos"], r"(?:verified )?(?:bottle )?photos?(?: of bottles)?")):
+    # The catalogue, its entries, guide articles and bottle
+    # images are the same claims in other words: "catalogue of
+    # 2,098", "588 articles" and "135 bottle images" printed
+    # beside the right figures and passed.
+    for figure, label in ((sillage["scents"], r"(?:scents?|fragrances?|perfumes?|catalogue entries|entries in the catalogue)"),
+                          (sillage["guides"], r"(?:fragrance )?(?:guides?|articles?)"),
+                          (sillage["photos"], r"(?:verified )?(?:bottle )?(?:photos?|images?|pictures?)(?: of bottles)?")):
         for p in projects:
             for field in ("name", "status", "proof"):
                 # Hyphenated and label-first spellings are the same
@@ -273,10 +286,19 @@ if sillage is not None:
                 # claim again: "scents / 2,098" and "over 2,097
                 # scents" printed beside the right figure and
                 # passed, the second claiming more than it.
+                text = p[field].translate(DIGIT_FOLD)
                 quoted = re.findall(
                     rf"(?<![\d,])((?:over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s*)?({number})(\+?)"
-                    rf"(?:[\s-]+|\s*[/|\u2192]\s*)(?:total[\s-]+)?(?:of\s+)?{label}(?!\d)", p[field],
+                    rf"(?:[\s-]+|\s*[/|\u2192]\s*)(?:total[\s-]+)?(?:of\s+)?{label}(?!\d)", text,
                     re.IGNORECASE)
+                # A k figure is a figure: "2.1k scents" claims
+                # 2,100 beside the exact 2,097 and passed. Only an
+                # exact thousands spelling ("2.097k") agrees.
+                for value in re.findall(
+                        rf"(?<![\d,.])(\d+(?:\.\d+)?)[kK](?:[\s-]+|\s*[/|\u2192]\s*)(?:of\s+)?{label}(?!\d)",
+                        text, re.IGNORECASE):
+                    if float(value) * 1000 != figure:
+                        fail(f"{p['name']} {field} quotes {value}k beside {label} but the figure is {figure:,}")
                 # A qualifier is a claim about the figure too:
                 # "nearly 2,097 scents" and "approx 2,097 scents"
                 # printed beside the exact figure and passed, as
@@ -286,8 +308,12 @@ if sillage is not None:
                 # again: "scents \u2014 2,098" and "scents (2,098)"
                 # printed beside the right figure and passed.
                 quoted += [(None, value, plus) for value, plus in re.findall(
-                    rf"\b{label}\s*(?:total\s*)?(?:[:=\u2014\u2013/\|\u2192~-]\s*|[(\[]\s*)?({number})(\+?)(?!\d)", p[field],
+                    rf"\b{label}\s*(?:total\s*)?(?:[:=\u2014\u2013/\|\u2192~-]\s*|[(\[]\s*)?({number})(\+?)(?!\d)", text,
                     re.IGNORECASE)]
+                if figure == sillage["scents"]:
+                    quoted += [(None, value, plus) for value, plus in re.findall(
+                        rf"\bcatalogue\s+(?:of\s+|[:=]\s*)({number})(\+?)(?!\d)", text,
+                        re.IGNORECASE)]
                 for over, value, plus in quoted:
                     if over or plus or int(re.sub(r"[^\d]", "", value)) != figure:
                         fail(f"{p['name']} {field} quotes {value}{plus} beside {label} but the figure is {figure:,}")

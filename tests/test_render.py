@@ -565,3 +565,22 @@ class RenderRound45NameTest(RenderTest):
                 dict(s["projects"][5], name="Sentin\u0435l")))
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(before, after)
+
+
+class RenderRound45FigureTest(RenderTest):
+    def test_a_k_figure_and_its_synonyms_must_agree(self):
+        for proof in ("2.1k scents in the catalogue",
+                      "catalogue of 2,098 entries",
+                      "135 bottle images",
+                      "588 articles",
+                      "\u00b2\u2070\u2079\u2078 scents"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        # An exact thousands spelling agrees with the figure.
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(
+                proof="2.097k scents in the catalogue"))
+        self.assertEqual(result.returncode, 0, result.stderr)
