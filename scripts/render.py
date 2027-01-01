@@ -499,12 +499,25 @@ for p in projects:
         r"(?<![\d])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?![\d])", text)]
     # Hyphens join the same claim: "18-Dec-2027" and "Dec-18-2027"
     # printed a future check the spaced forms were refused for.
+    # Dots and underscores join it too, year first as well:
+    # "Dec.18.2027", "18_Dec_2027" and "2027.Dec.18" printed the
+    # same future check at day precision the month-year shape
+    # only caught by the month.
     found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
-        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)?-({month_names})\.?-(\d{{4}})(?!\d)",
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)?[-/._]({month_names})\.?[-/._](\d{{4}})(?!\d)",
         text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
-        rf"\b({month_names})\.?-(\d{{1,2}})(?:st|nd|rd|th)?-(\d{{4}})(?!\d)",
+        rf"\b({month_names})\.?[-/._](\d{{1,2}})(?:st|nd|rd|th)?[-/._](\d{{4}})(?!\d)",
         text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for y, m, d in re.findall(
+        rf"(?<![\d])(\d{{4}})[-/._]({month_names})\.?[-/._](\d{{1,2}})(?:st|nd|rd|th)?(?!\d)",
+        text, re.IGNORECASE)]
+    # Glued year-first and a glued two-digit year are the same
+    # claim with no separator at all: "2027Dec18" and "18Dec27".
+    found += [(int(y), months[m.title()], int(d)) for y, m, d in re.findall(
+        rf"(?<!\d)(\d{{4}})({month_names})(\d{{1,2}})(?!\d)", text, re.IGNORECASE)]
+    found += [(2000 + int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<!\d)(\d{{1,2}})({month_names})(\d{{2}})(?!\d)", text, re.IGNORECASE)]
     # A month with a year is a date at month precision: "checked
     # Dec 2027" and "checked 2027-12" claim a check in a month
     # that had not started when the board was updated. The first

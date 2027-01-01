@@ -777,3 +777,27 @@ class RenderRound55ScoreTest(RenderTest):
             lambda s: s["projects"][1].update(
                 proof="one hundred percent deterministic"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound55DateTest(RenderTest):
+    def test_a_month_name_joined_by_dots_or_underscores_is_a_date(self):
+        # "checked Dec.18.2027", "checked 18_Dec_2027" and the
+        # glued "checked 2027Dec18" printed a future check beside
+        # a 2026 stamp: only the spaced, slashed and hyphenated
+        # month-name forms were read at day precision.
+        for proof in ("checked Dec.18.2027", "checked 18_Dec_2027",
+                      "checked Dec_18_2027", "checked 2027.Dec.18",
+                      "checked 2027_Dec_18", "checked 2027Dec18",
+                      "checked 18Dec27"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("checked Dec.18.2026", "checked 18_Dec_2026"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)
