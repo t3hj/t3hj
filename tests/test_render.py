@@ -524,3 +524,13 @@ class RenderRound44FiguresTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+
+class RenderRound44ScoreTest(RenderTest):
+    def test_a_hundred_spelled_out_is_the_same_denominator(self):
+        for proof in ("100 out of a hundred", "100 out of one hundred"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
