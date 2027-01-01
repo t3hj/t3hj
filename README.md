@@ -28,7 +28,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 | [Sillage](https://t3hj.github.io/Sillage/) — fragrance wardrobe | [FPL Scout](https://t3hj.github.io/FPL-Scout/) — live FPL data | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) — live dashboard |
 |---|---|---|
 | [![Sillage live app](assets/demo/sillage.gif)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.gif)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.gif)](https://t3hj.github.io/Champions-League-Analytics/) |
-| 2,097 scents · 587 guides (31 Dec 2026) · free | Load your team by entry ID | Freshness labelled in the app, stale included |
+| 2,097 scents · 558 guides on 587 pages (31 Dec 2026) · free | Load your team by entry ID | Freshness labelled in the app, stale included |
 
 ![Proof board listing Sillage, FPL Scout, Champions League Analytics, Agent Receipts, Repo Shopfront Linter and Sentinel with their dated proof lines — the same rows are in the table below](assets/proof-board.svg)
 
@@ -36,7 +36,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 | Project | Proof you can check | Honest limit |
 |---|---|---|
-| [Sillage](https://t3hj.github.io/Sillage/) — JavaScript PWA | 2,097 scents · 587 guides (31 Dec 2026) | 134 verified bottle photos (31 Dec 2026) — coverage is the bottleneck |
+| [Sillage](https://t3hj.github.io/Sillage/) — JavaScript PWA | 2,097 scents · 558 guides on 587 pages (31 Dec 2026) | 134 verified bottle photos (31 Dec 2026) — coverage is the bottleneck |
 | [FPL Scout](https://t3hj.github.io/FPL-Scout/) | Team load via my own Vercel proxy, last checked 18 Dec 2026 | Public data source, cached 60s |
 | [Champions League Analytics](https://t3hj.github.io/Champions-League-Analytics/) ([code](https://github.com/t3hj/Champions-League-Analytics)) | Premier League data, last checked 18 Dec 2026 | Non-PL injuries stale since 29 Nov 2026, labelled in the app |
 | [Agent Receipts](https://github.com/marketplace/actions/verify-agent-receipts) | Marketplace Action, v0.1.0 (CI badge below) | Proves a record was not altered — not that claims are true |

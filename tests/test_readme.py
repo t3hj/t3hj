@@ -14,7 +14,15 @@ class ReadmeClaimsTest(unittest.TestCase):
         self.assertIn("12 merged upstream pull requests by 31 Dec 2026", README)
         self.assertNotIn("12+", README)
         self.assertIn("Sillage](https://t3hj.github.io/Sillage/) — JavaScript PWA", README)
-        self.assertIn("2,097 scents · 587 guides (31 Dec 2026)", README)
+        # 587 is the page count, not the guide count: 558 guides
+        # on 587 pages, and 192 brands — promoting pages into
+        # guides overstated the catalogue beside the portfolio,
+        # which already says it the checked way.
+        self.assertIn("2,097 scents · 558 guides on 587 pages (31 Dec 2026)", README)
+        self.assertNotIn("587 guides", README)
+        import json
+        status = json.loads((ROOT / "status.json").read_text())
+        self.assertEqual(status["sillage"], {"scents": 2097, "guides": 558, "brands": 192, "photos": 134})
         self.assertIn("134 verified bottle photos (31 Dec 2026)", README)
         self.assertNotIn("Dot Leader", README)
         self.assertNotIn("Menu Scanner", README)

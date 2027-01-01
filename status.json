@@ -1,7 +1,7 @@
 {
   "updated": "2026-12-31",
   "projects": [
-    {"name":"Sillage","status":"live","proof":"2,097 scents · 587 guides · 134 verified bottle photos","url":"https://t3hj.github.io/Sillage/"},
+    {"name":"Sillage","status":"live","proof":"2,097 scents · 558 guides on 587 pages · 134 verified bottle photos","url":"https://t3hj.github.io/Sillage/"},
     {"name":"FPL Scout","status":"live","proof":"Own Vercel proxy · team load last checked 18 Dec 2026","url":"https://t3hj.github.io/FPL-Scout/"},
     {"name":"Champions League Analytics","status":"live","proof":"PL data last checked 18 Dec 2026 · non-PL injuries labelled stale","url":"https://t3hj.github.io/Champions-League-Analytics/"},
     {"name":"Agent Receipts","status":"marketplace","proof":"v0.1.0 · shopfront 99/100","url":"https://github.com/marketplace/actions/verify-agent-receipts"},
@@ -9,5 +9,5 @@
     {"name":"Sentinel","status":"paused prototype","proof":"Deterministic scoring · human-approved remediation","url":"https://github.com/t3hj/sentinel"}
   ],
   "shopfront": [{"repo":"agent-receipts","score":99},{"repo":"repo-shopfront-linter","score":99},{"repo":"portfolio-website","score":72}],
-  "sillage": {"scents":2097,"guides":587,"brands":206,"photos":134}
+  "sillage": {"scents":2097,"guides":558,"brands":192,"photos":134}
 }
