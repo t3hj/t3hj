@@ -15,7 +15,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 **Pick your door:** hiring → [portfolio](https://t3hj.github.io/portfolio-website/) + the project table below · developer → [try the proof tools](#try-the-proof-tools) in your own repo · just curious → open [Sillage](https://t3hj.github.io/Sillage/) and search a fragrance you own.
 
-**Now (Dec 2026):** maintaining the two published Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
+**Now:** maintaining the two published Marketplace Actions, growing Sillage's verified bottle-photo coverage, and applying for graduate/junior roles in London.
 
 **30-second tour:** try [Sillage](https://t3hj.github.io/Sillage/) for product depth, [FPL Scout](https://t3hj.github.io/FPL-Scout/) for live data, or add a Marketplace Action below to your own repo.
 
