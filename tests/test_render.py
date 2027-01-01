@@ -322,3 +322,10 @@ class RenderDateSpellingTest(RenderTest):
                     lambda s, proof=proof: s["projects"][1].update(proof=proof))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderMissingFiguresTest(RenderTest):
+    def test_deleting_the_figures_does_not_uncheck_the_claims(self):
+        result, before, after = self.render(lambda s: s.pop("sillage"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)

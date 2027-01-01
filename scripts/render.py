@@ -152,6 +152,13 @@ if len(set(names)) != len(names):
 # line. Editing one without the other published a board that
 # disagreed with itself, so they must agree before anything draws.
 sillage = s.get("sillage")
+# Deleting the figures object left the proof line's numbers
+# standing with nothing to agree with: a Sillage row needs its
+# figures beside it, or the board quotes unchecked claims.
+if sillage is None and any(
+        unicodedata.normalize("NFC", p["name"].strip()).casefold() == "sillage"
+        for p in projects):
+    fail("sillage figures are missing beside the Sillage row")
 if sillage is not None:
     if not isinstance(sillage, dict):
         fail("sillage must be an object")
