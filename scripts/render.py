@@ -96,8 +96,12 @@ for p in projects:
     # the single source the README numbers are quoted from: a
     # "javascript:" url or a junk status sitting in it is a claim
     # waiting to be copied somewhere it does render.
+    # Bounded like the proof column it is quoted beside: a status
+    # of a hundred thousand characters is not a status, it is
+    # ballast in the single source.
     if not isinstance(p.get("status"), str) or not p["status"].strip() \
-            or board_width(p["status"], 15) is None:
+            or board_width(p["status"], 15) is None \
+            or board_width(p["status"], 15) > 546:
         fail(f"status for {p['name']} must be plain text")
     url = p.get("url")
     parsed = urllib.parse.urlparse(url) if isinstance(url, str) else None
@@ -139,7 +143,9 @@ for p in projects:
             or parsed.query or parsed.fragment or malformed \
             or any(c.isspace() for c in url) or board_width(decoded, 15) is None:
         fail(f"url for {p['name']} must be a plain https link: {url!r}")
-names = [p["name"].strip().casefold() for p in projects]
+# The same name composed and decomposed is one name spelled two
+# ways; casefold alone let both rows onto the board.
+names = [unicodedata.normalize("NFC", p["name"].strip()).casefold() for p in projects]
 if len(set(names)) != len(names):
     fail("project names must not repeat")
 # The Sillage numbers live twice: as figures and inside the proof
@@ -190,7 +196,7 @@ for r in shopfront:
     score = r.get("score")
     if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
         fail(f"score for {r['repo']} must be a whole number 0-100: {score!r}")
-repos = [r["repo"].strip().casefold() for r in shopfront]
+repos = [unicodedata.normalize("NFC", r["repo"].strip()).casefold() for r in shopfront]
 if len(set(repos)) != len(repos):
     fail("shopfront repos must not repeat")
 

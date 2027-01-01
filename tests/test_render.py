@@ -203,6 +203,18 @@ class RenderCrossCheckTest(RenderTest):
 
 
 class RenderSourceShapeTest(RenderTest):
+    def test_the_same_name_spelled_two_ways_is_one_row(self):
+        def duplicate(s):
+            s["projects"].append(dict(s["projects"][0], name="Caf\u00e9"))
+            s["projects"].append(dict(s["projects"][0], name="Cafe\u0301"))
+        result, before, after = self.render(duplicate)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+        result, before, after = self.render(
+            lambda s: s["projects"][0].update(status="x" * 100000))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+
     def test_a_plain_host_has_plain_labels(self):
         for url in ("https://exam_ple.com/",
                     "https://" + "a" * 70 + ".com/",
