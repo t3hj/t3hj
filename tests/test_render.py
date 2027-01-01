@@ -686,3 +686,37 @@ class RenderBrandsFigureTest(RenderTest):
             lambda s: s["projects"][0].update(
                 proof=f"{base} · {brands} brands"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound54ScoreTest(RenderTest):
+    def test_a_score_qualifier_in_symbols_or_other_words_must_agree(self):
+        # ">99/100", "at least 99/100", "up to 99/100" and
+        # "99/100 or better" printed beside a 99/100 row: the
+        # figure agreed and the words around it claimed more or
+        # less, the fault the word qualifiers were refused for.
+        # "100 per cent" spelled the percent in two words past
+        # the percent check, and a bare "100 points" in a scored
+        # project's proof quoted the score in other units again.
+        for proof in ("shopfront >99/100", "shopfront \u226599/100",
+                      "at least 99/100", "minimum 99/100",
+                      "up to 99/100", "99/100 or better",
+                      "99/100 or more", "linted 100 per cent",
+                      "100 points", "100 pts",
+                      "100 points out of 100"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("shopfront 99/100", "linted 99 per cent",
+                      "99 points", "99 points out of 100"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)
+        # An unscored project's points are its own claim.
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(proof="100 points"))
+        self.assertEqual(result.returncode, 0, result.stderr)

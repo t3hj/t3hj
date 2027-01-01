@@ -365,14 +365,22 @@ for p in projects:
     # printed beside the row unchecked, the same faults the
     # Sillage figures are already refused for. Compatibility
     # spelling folds before judging, as it does for the figures.
+    # A symbol, a floor or a ceiling is the same qualifier again
+    # (">99/100", "at least 99/100", "up to 99/100", "99/100 or
+    # better"), "per cent" spells the percent in two words past
+    # the percent check, and a bare "100 points" in a scored
+    # project's proof quotes the score in other units once more.
+    qualifier = (r"(?:over|more than|at least|minimum|up to|nearly|almost|"
+                 r"approx\.?|approximately|around|about|~|>|<|\u2265|\u2264)")
     slug = re.sub(r"[^a-z0-9]+", "-", fold_name(p["name"])).strip("-")
     quoted = []
     for field in ("name", "status", "proof"):
         text = unicodedata.normalize("NFKC", p[field]).translate(DIGIT_FOLD)
         quoted += [(qualifier, figure, plus or trailing)
                    for qualifier, figure, plus, trailing in re.findall(
-                       r"(?<![\d,])((?:over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s*)?(\d{1,3})(\+?)"
-                       r"(?:\s*[/\u2044\u2215]\s*100|\s+(?:out of|of|in)\s+(?:100|(?:a|one)\s+hundred))(\+?)(?!\d)",
+                       rf"(?<![\d,])({qualifier}\s*)?(\d{{1,3}})(\+?)"
+                       r"(?:\s*[/\u2044\u2215]\s*100|\s+(?:out of|of|in)\s+(?:100|(?:a|one)\s+hundred))"
+                       r"(\+|\s+or\s+(?:better|more|above|higher))?(?!\d)",
                        text, re.IGNORECASE)]
         # A percent beside the score's own label, or the bare number
         # after it ("shopfront: 100"), is the same quote:
@@ -382,17 +390,18 @@ for p in projects:
                        # "score of 100", "scored 100" and "shopfront
                        # \u2014 100" are the bare score in other words.
                        r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?"
-                       r"(?:(over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s+)?(?:of\s+)?(\d{1,3})(\+?)"
-                       r"(?:\s*(?:%|percent\b)|(?![\d/]))",
+                       rf"(?:({qualifier})\s*)?(?:of\s+)?(\d{{1,3}})(\+?)"
+                       r"(?:\s*(?:%|percent\b|per\s+cent\b)|(?![\d/]))",
                        text, re.IGNORECASE)]
         if slug in scores:
             # A scored project quoting any percent quotes its
             # score in other units; an unscored project may still
-            # be 100% deterministic.
+            # be 100% deterministic. Points are the same units
+            # again; an unscored project's points are its own.
             quoted += [(qualifier, figure, plus)
                        for qualifier, figure, plus in re.findall(
-                           r"(?<![\d,])((?:over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s*)?"
-                           r"(\d{1,3})(\+?)\s*(?:%|percent\b)",
+                           rf"(?<![\d,])({qualifier}\s*)?"
+                           r"(\d{1,3})(\+?)\s*(?:%|percent\b|per\s+cent\b|points?\b|pts\.?\b)",
                            text, re.IGNORECASE)]
     if not quoted:
         continue
