@@ -601,6 +601,23 @@ for p in projects:
         r"(?<![\d.])(\d{4})\.(\d{1,2})(?![.\d])", text)]
     found += [(int(y), int(m), 1) for m, y in re.findall(
         r"(?<![\d.])(\d{1,2})\.(\d{4})(?![.\d])", text)]
+    # A comma after the day, an apostrophe year glued to the
+    # month and a bare year after the checking verb are the same
+    # claim again: "checked Dec.18,2027", "checked 18Dec'27",
+    # "checked Dec 18 '27" and "last checked 2027" all printed a
+    # future check beside a 2026 stamp. The bare year stands at
+    # year precision, the first of January, like the month forms.
+    found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})\.?[-/._](\d{{1,2}})(?:st|nd|rd|th)?,\s*(\d{{4}})(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(2000 + int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<!\d)(\d{{1,2}})({month_names})'(\d{{2}})(?!\d)", text, re.IGNORECASE)]
+    found += [(2000 + int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?\s*'(\d{{2}})(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(int(y), 1, 1) for y in re.findall(
+        r"\b(?:checked|verified|updated|as of)\s+(?:in\s+)?(\d{4})(?!\d)",
+        text, re.IGNORECASE)]
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)

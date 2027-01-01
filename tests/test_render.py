@@ -830,3 +830,28 @@ class RenderRound56ScoreTest(RenderTest):
             lambda s: s["projects"][1].update(
                 proof="100-percent deterministic"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound56DateTest(RenderTest):
+    def test_a_bare_future_year_after_checked_is_a_date(self):
+        # "last checked 2027" printed a future check beside a
+        # 2026 stamp: every month-and-year spelling was read and
+        # the year on its own was not. A comma after the day in
+        # "Dec.18,2027" and an apostrophe year glued to the month
+        # ("18Dec'27", "Dec 18 '27") slipped past the same way.
+        for proof in ("last checked 2027", "checked in 2027",
+                      "verified 2027", "checked Dec.18,2027",
+                      "checked 18Dec'27", "checked Dec 18 '27"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("last checked 2026", "checked in 2026",
+                      "checked Dec.18,2026"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)
