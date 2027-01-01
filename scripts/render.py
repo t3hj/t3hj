@@ -300,7 +300,7 @@ for p in projects:
     # disagrees with its row exactly as one in the proof does.
     quoted = [figure for field in ("name", "status", "proof")
               for figure in re.findall(
-                  r"(?<![\d,])(\d{1,3})(?:\s*/\s*|\s+out of\s+(?:100|(?:a|one)\s+hundred))(?!\d)", p[field])]
+                  r"(?<![\d,])(\d{1,3})(?:\s*/\s*100|\s+out of\s+(?:100|(?:a|one)\s+hundred))(?!\d)", p[field])]
     # A percent beside the score's own label, or the bare number
     # after it ("shopfront: 100"), is the same quote:
     # "shopfront 100%" printed beside a 99/100 row and passed.
