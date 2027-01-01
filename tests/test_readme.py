@@ -20,5 +20,14 @@ class ReadmeClaimsTest(unittest.TestCase):
         self.assertNotIn("Menu Scanner", README)
 
 
+    def test_hero_banner_carries_no_undated_figure(self):
+        hero = (ROOT / "assets" / "hero.svg").read_text()
+        # The banner chip read "Sillage · 2,097" — no unit, no
+        # date, in the one image that never gets re-rendered when
+        # the dated figures below it move.
+        self.assertNotIn("2,097", hero)
+        self.assertIn("Sillage · Live", hero)
+
+
 if __name__ == "__main__":
     unittest.main()
