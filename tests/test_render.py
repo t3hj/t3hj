@@ -855,3 +855,29 @@ class RenderRound56DateTest(RenderTest):
                     lambda s, proof=proof: s["projects"][1].update(
                         proof=proof))
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound56UrlTest(RenderTest):
+    def test_a_link_with_unencoded_symbols_is_not_plain(self):
+        # A backslash is a slash to a browser and the pipe, caret,
+        # backtick, braces, angle brackets, quote and square
+        # brackets are percent-encoded on the way out: each sat in
+        # the single source as the project link while pointing
+        # somewhere other than the text shows.
+        for url in ("https://github.com/t3hj\\evil",
+                    "https://github.com/t3hj|evil",
+                    "https://github.com/t3hj^evil",
+                    "https://github.com/t3hj`evil",
+                    "https://github.com/t3hj{evil}",
+                    "https://github.com/t3hj<evil>",
+                    'https://github.com/t3hj"evil',
+                    "https://github.com/t3hj[evil]"):
+            with self.subTest(url=url):
+                result, before, after = self.render(
+                    lambda s, url=url: s["projects"][3].update(url=url))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][3].update(
+                url="https://github.com/t3hj/agent-receipts"))
+        self.assertEqual(result.returncode, 0, result.stderr)

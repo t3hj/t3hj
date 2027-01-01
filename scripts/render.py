@@ -201,9 +201,15 @@ for p in projects:
     path_ok = parsed is not None and "//" not in parsed.path and not any(
         segment in (".", "..")
         for segment in urllib.parse.unquote(parsed.path).split("/"))
+    # A backslash is a slash to a browser and the pipe, caret,
+    # backtick, braces, angle brackets, quote and square brackets
+    # are percent-encoded on the way out: each sat in the single
+    # source as the project link while pointing somewhere other
+    # than the text shows.
     if parsed is None or parsed.scheme != "https" or not host_ok or not port_ok or not path_ok \
             or parsed.username or parsed.password \
             or parsed.query or parsed.fragment or malformed \
+            or re.search(r'[\\|\\^`{}<>"\[\]]', url) \
             or any(c.isspace() for c in url) or board_width(decoded, 15) is None:
         fail(f"url for {p['name']} must be a plain https link: {url!r}")
 # The same name composed and decomposed is one name spelled two
