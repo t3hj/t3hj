@@ -265,11 +265,12 @@ for p in projects:
     quoted = [figure for field in ("name", "status", "proof")
               for figure in re.findall(
                   r"(?<![\d,])(\d{1,3})(?:\s*/\s*|\s+out of\s+)100(?!\d)", p[field])]
-    # A percent beside the score's own label is the same quote:
+    # A percent beside the score's own label, or the bare number
+    # after it ("shopfront: 100"), is the same quote:
     # "shopfront 100%" printed beside a 99/100 row and passed.
     quoted += [figure for field in ("name", "status", "proof")
                for figure in re.findall(
-                   r"\b(?:shopfront|dogfood|score)\s*[:=]?\s*(\d{1,3})\s*(?:%|percent\b)",
+                   r"\b(?:shopfront|dogfood|score)\s*[:=]?\s*(\d{1,3})(?:\s*(?:%|percent\b)|(?![\d/]))",
                    p[field], re.IGNORECASE)]
     if not quoted:
         continue
@@ -342,6 +343,10 @@ for p in projects:
         rf"\b({month_names})\.? '(\d{{2}})(?!\d)", text, re.IGNORECASE)]
     found += [(2000 + int(y), int(m), int(d)) for d, m, y in re.findall(
         r"(?<![\d])(\d{1,2})/(\d{1,2})/(\d{2})(?![\d])", text)]
+    # Hyphens join the short form too: "18-12-27" printed a
+    # future check the slashed spelling was refused for.
+    found += [(2000 + int(y), int(m), int(d)) for d, m, y in re.findall(
+        r"(?<![\d-])(\d{1,2})-(\d{1,2})-(\d{2})(?![\d-])", text)]
     found += [(int(y), int(m), 1) for m, y in re.findall(
         r"(?<![\d/])(\d{1,2})/(\d{4})(?![\d])", text)]
     found += [(int(y), int(m), 1) for y, m in re.findall(

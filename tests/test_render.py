@@ -412,3 +412,15 @@ class RenderRound41FiguresTest(RenderTest):
         result, _, _ = self.render(
             lambda s: s["projects"][1].update(proof="2_097 scents"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound41ScoreDateTest(RenderTest):
+    def test_a_bare_score_and_a_hyphenated_short_date_are_claims_too(self):
+        for mutate in (
+            lambda s: s["projects"][3].update(proof="v0.1.0 \u00b7 shopfront: 100"),
+            lambda s: s["projects"][3].update(proof="v0.1.0 \u00b7 score 100"),
+            lambda s: s["projects"][1].update(proof="checked 18-12-27"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
