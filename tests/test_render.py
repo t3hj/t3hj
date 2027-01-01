@@ -363,3 +363,15 @@ class RenderSynonymTest(RenderTest):
         result, _, _ = self.render(
             lambda s: s["projects"][1].update(proof="2.097 fragrances"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+class RenderRenamedRowTest(RenderTest):
+    def test_renaming_the_sillage_row_does_not_uncheck_it(self):
+        for mutate in (
+            lambda s: (s["projects"][0].update(
+                name="Sillage app", proof="9,999 scents"), s.pop("sillage")),
+            lambda s: s["projects"][0].update(
+                name="Sillage app", proof="9,999 scents"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

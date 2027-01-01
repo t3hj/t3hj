@@ -162,9 +162,14 @@ sillage = s.get("sillage")
 # Deleting the figures object left the proof line's numbers
 # standing with nothing to agree with: a Sillage row needs its
 # figures beside it, or the board quotes unchecked claims.
-if sillage is None and any(
-        unicodedata.normalize("NFC", p["name"].strip()).casefold() == "sillage"
-        for p in projects):
+# Renaming the row does not rename the claim: "Sillage app" with
+# the figures deleted quoted 9,999 scents with nothing to agree
+# with, and with figures present its proof line was never the
+# one checked.
+sillage_rows = [p for p in projects
+                if "sillage" in unicodedata.normalize(
+                    "NFC", p["name"].strip()).casefold()]
+if sillage is None and sillage_rows:
     fail("sillage figures are missing beside the Sillage row")
 if sillage is not None:
     if not isinstance(sillage, dict):
@@ -181,7 +186,7 @@ if sillage is not None:
         value = sillage["brands"]
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
             fail(f"sillage brands must be a whole number: {value!r}")
-    proof = next((p["proof"] for p in projects if p["name"] == "Sillage"), "")
+    proof = sillage_rows[0]["proof"] if sillage_rows else ""
     for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
                           (sillage["photos"], "verified bottle photos")):
         # A substring is not the figure: 97 "matched" the 2,097 in
