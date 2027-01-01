@@ -311,3 +311,14 @@ class RenderFigureSpellingTest(RenderTest):
                     lambda s, proof=proof: s["projects"][0].update(proof=proof))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderDateSpellingTest(RenderTest):
+    def test_more_date_spellings_are_dates(self):
+        for proof in ("checked 18 Dec 27", "checked Dec 18, 27",
+                      "checked 2027 Dec 18", "checked 12-2027"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)

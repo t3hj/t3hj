@@ -297,6 +297,20 @@ for p in projects:
         r"(?<![\d/])(\d{1,2})/(\d{4})(?![\d])", text)]
     found += [(int(y), int(m), 1) for y, m in re.findall(
         r"(?<![\d])(\d{4})/(\d{1,2})(?![/\d])", text)]
+    # No apostrophe, year first, and a hyphenated month-year are
+    # the same claim again: "18 Dec 27", "Dec 18, 27",
+    # "2027 Dec 18" and "12-2027" all printed a future check.
+    found += [(2000 + int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.?,? (\d{{2}})(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(2000 + int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{2}})(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for y, m, d in re.findall(
+        rf"(?<![\d])(\d{{4}}) ({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(int(y), int(m), 1) for m, y in re.findall(
+        r"(?<![\d/-])(\d{1,2})-(\d{4})(?![\d])", text)]
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)
