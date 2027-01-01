@@ -911,3 +911,29 @@ class RenderRelativeDateTest(RenderTest):
                     lambda s, proof=proof: s["projects"][1].update(
                         proof=proof))
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRelativePastDateTest(RenderTest):
+    def test_a_relative_past_date_is_still_a_date(self):
+        # "checked tomorrow" and "checked next week" were
+        # refused, but the past spellings printed the same
+        # unprovable claim: "checked last week", "checked
+        # this month", "checked recently" and "checked a
+        # week ago" are dated by the reader's calendar, not
+        # the board's stamp, and go stale without changing.
+        for proof in ("checked last week", "checked last month",
+                      "checked last year", "verified last Friday",
+                      "checked this week", "checked this month",
+                      "as of this year", "checked recently",
+                      "checked a week ago", "checked 3 days ago",
+                      "last checked a month ago"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(
+                proof="last checked 18 Dec 2026"))
+        self.assertEqual(result.returncode, 0, result.stderr)

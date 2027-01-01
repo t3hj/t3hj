@@ -643,11 +643,17 @@ for p in projects:
     # "last checked today" printed a check dated by the reader's
     # calendar, not the board's stamp. The explicit date is the
     # honest spelling, so the relative one is refused outright.
+    # The past spellings are the same claim going stale in
+    # place: "checked last week", "checked this month",
+    # "checked recently" and "checked a week ago" printed
+    # beside the stamp the future forms were refused for.
     if re.search(
             r"\b(?:checked|verified|updated|as of)\s+(?:on\s+)?"
-            r"(?:today|yesterday|tomorrow|next\s+(?:week|month|year|"
+            r"(?:today|yesterday|tomorrow|recently|"
+            r"(?:next|last|this)\s+(?:week|month|year|"
             r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
-            r"in\s+(?:a|an|\d+)\s+(?:days?|weeks?|months?|years?))\b",
+            r"in\s+(?:a|an|\d+)\s+(?:days?|weeks?|months?|years?)|"
+            r"(?:a|an|\d+)\s+(?:days?|weeks?|months?|years?)\s+ago)\b",
             text, re.IGNORECASE):
         fail(f"{p['name']} carries a relative check date; "
              "write the explicit date instead")
