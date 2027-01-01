@@ -398,3 +398,17 @@ class RenderRound41MarksTest(RenderTest):
                         proof="2,097 scents" + mark + " \u00b7 587 guides \u00b7 134 verified bottle photos"))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderRound41FiguresTest(RenderTest):
+    def test_capital_and_separated_figures_must_agree(self):
+        for proof in ("2,098 SCENTS", "2_098 scents", "2'098 scents",
+                      "2\u2009098 scents", "SCENTS: 2,098"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(proof="2_097 scents"))
+        self.assertEqual(result.returncode, 0, result.stderr)

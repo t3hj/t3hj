@@ -215,7 +215,10 @@ if sillage is not None:
     # separator spelled with a dot, a space or a fullwidth comma
     # is the same figure, and a trailing plus ("2,097+ scents")
     # claims more than the figure however it is spelled.
-    number = r"\d{1,3}(?:[,.\uff0c\u00a0 ]\d{3})+|\d[\d,]*"
+    # Capitals, an underscore, an apostrophe or a thin space spell
+    # the same figure: "2,098 SCENTS" printed beside the right
+    # figure unchecked, and "2_097 scents" was refused as 97.
+    number = r"\d{1,3}(?:[,.\uff0c\u00a0\u2009\u202f '_\u2019]\d{3})+|\d[\d,]*"
     for figure, label in ((sillage["scents"], r"(?:scents?|fragrances?|perfumes?)"),
                           (sillage["guides"], r"(?:fragrance )?guides?"),
                           (sillage["photos"], r"(?:verified )?(?:bottle )?photos?")):
@@ -225,9 +228,11 @@ if sillage is not None:
                 # claim: "2,098-scents" and "scents: 2,098" printed
                 # beside the right figure and passed.
                 quoted = re.findall(
-                    rf"(?<![\d,])({number})(\+?)[\s-]+{label}(?!\d)", p[field])
+                    rf"(?<![\d,])({number})(\+?)[\s-]+{label}(?!\d)", p[field],
+                    re.IGNORECASE)
                 quoted += re.findall(
-                    rf"\b{label}\s*[:=]?\s*({number})(\+?)(?!\d)", p[field])
+                    rf"\b{label}\s*[:=]?\s*({number})(\+?)(?!\d)", p[field],
+                    re.IGNORECASE)
                 for value, plus in quoted:
                     if plus or int(re.sub(r"[^\d]", "", value)) != figure:
                         fail(f"{p['name']} {field} quotes {value}{plus} beside {label} but the figure is {figure:,}")
