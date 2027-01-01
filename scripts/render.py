@@ -188,9 +188,16 @@ if sillage is not None:
                           (sillage["photos"], r"(?:verified )?bottle photos?")):
         for p in projects:
             for field in ("name", "status", "proof"):
-                for quoted in re.findall(rf"(?<![\d,])(\d[\d,]*) {label}(?!\d)", p[field]):
-                    if int(quoted.replace(",", "")) != figure:
-                        fail(f"{p['name']} {field} quotes {quoted} beside {label} but the figure is {figure:,}")
+                # Hyphenated and label-first spellings are the same
+                # claim: "2,098-scents" and "scents: 2,098" printed
+                # beside the right figure and passed.
+                quoted = re.findall(
+                    rf"(?<![\d,])(\d[\d,]*)[\s-]+{label}(?!\d)", p[field])
+                quoted += re.findall(
+                    rf"\b{label}\s*[:=]?\s*(\d[\d,]*)(?!\d)", p[field])
+                for value in quoted:
+                    if int(value.replace(",", "")) != figure:
+                        fail(f"{p['name']} {field} quotes {value} beside {label} but the figure is {figure:,}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
     fail("shopfront must be a non-empty list")

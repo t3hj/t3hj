@@ -299,3 +299,15 @@ class RenderSourceShapeTest(RenderTest):
             lambda s: s["projects"][3].update(status="marketplace · 50/100"))
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(before, after)
+
+
+class RenderFigureSpellingTest(RenderTest):
+    def test_hyphenated_and_label_first_figures_must_agree(self):
+        for proof in ("2,098-scents \u00b7 2,097 scents \u00b7 587 guides \u00b7 134 verified bottle photos",
+                      "scents: 2,098 \u00b7 2,097 scents \u00b7 587 guides \u00b7 134 verified bottle photos",
+                      "guides 588 \u00b7 2,097 scents \u00b7 587 guides \u00b7 134 verified bottle photos"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][0].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
