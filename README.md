@@ -30,7 +30,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 | [![Sillage live app](assets/demo/sillage.gif)](https://t3hj.github.io/Sillage/) | [![FPL Scout dashboard preview](assets/demo/fpl-scout.gif)](https://t3hj.github.io/FPL-Scout/) | [![Champions League Analytics dashboard preview](assets/demo/ucl-analytics.gif)](https://t3hj.github.io/Champions-League-Analytics/) |
 | 2,097 scents · 587 guides (31 Dec 2026) · free | Load your team by entry ID | Freshness labelled in the app, stale included |
 
-![Proof board](assets/proof-board.svg)
+![Proof board listing Sillage, FPL Scout, Champions League Analytics, Agent Receipts, Repo Shopfront Linter and Sentinel with their dated proof lines — the same rows are in the table below](assets/proof-board.svg)
 
 ## Projects, with their limits
 
@@ -43,7 +43,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 | [Repo Shopfront Linter](https://github.com/marketplace/actions/check-repo-shopfront) | Marketplace Action · 27/27 tests, dogfood report in repo | Social-preview upload cannot be checked from a checkout |
 | [Sentinel](https://github.com/t3hj/sentinel) | Deterministic scoring, evidence per score | Paused prototype; demo needs sign-in |
 
-![Shopfront scores](assets/shopfront.svg)
+![Shopfront self-check scores for agent-receipts, repo-shopfront-linter and portfolio-website, from my own linter](assets/shopfront.svg)
 
 Shopfront scores above are undated snapshots from my own linter — a self-check, not an outside grade. Recheck a repo before quoting its score.
 

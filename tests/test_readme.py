@@ -29,5 +29,12 @@ class ReadmeClaimsTest(unittest.TestCase):
         self.assertIn("Sillage · Live", hero)
 
 
+    def test_board_images_say_what_is_in_them(self):
+        # "Proof board" as alt text told a screen reader nothing
+        # the image was there to prove.
+        self.assertIn("![Proof board listing Sillage, FPL Scout", README)
+        self.assertIn("![Shopfront self-check scores for", README)
+
+
 if __name__ == "__main__":
     unittest.main()
