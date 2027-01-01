@@ -280,3 +280,16 @@ class RenderSourceShapeTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+    def test_a_two_digit_year_is_still_a_date(self):
+        for mutate in (
+            lambda s: s["projects"][1].update(proof="checked 18 Dec '27"),
+            lambda s: s["projects"][1].update(proof="checked Dec '27"),
+            lambda s: s["projects"][1].update(proof="checked 18/12/27"),
+            lambda s: s["projects"][1].update(proof="checked 12/2027"),
+            lambda s: s["projects"][1].update(proof="checked 18 December, 2027"),
+            lambda s: s["projects"][1].update(status="checked Dec 2027"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

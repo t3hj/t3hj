@@ -233,6 +233,10 @@ months.update({name: i for i, name in enumerate(
      "July", "August", "September", "October", "November", "December"), start=1)})
 month_names = "|".join(sorted(months, key=len, reverse=True))
 for p in projects:
+    # The name and status fields carry claims too: a future check
+    # sitting in either is the same unhappened check, quoted from
+    # the single source if not drawn on the board.
+    text = " \u00b7 ".join(p[field] for field in ("name", "status", "proof"))
     # Every spelling is the same claim: "18 December 2027",
     # "December 18, 2027" and "2027-12-18" printed a future check
     # the abbreviated form was refused for.
@@ -241,42 +245,56 @@ for p in projects:
     # again: "18th December 2027", "december 18 2027" and
     # "18/12/2027" all printed a future check beside a 2026 stamp.
     found = [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
-        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.? (\d{{4}})(?!\d)",
-        p["proof"], re.IGNORECASE)]
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.?,? (\d{{4}})(?!\d)",
+        text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
         rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{4}})(?!\d)",
-        p["proof"], re.IGNORECASE)]
+        text, re.IGNORECASE)]
     found += [(int(y), int(m), int(d)) for y, m, d in re.findall(
-        r"(?<![\d])(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?![\d])", p["proof"])]
+        r"(?<![\d])(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?![\d])", text)]
     # UK order, as every dated row here is written.
     found += [(int(y), int(m), int(d)) for d, m, y in re.findall(
-        r"(?<![\d])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?![\d])", p["proof"])]
+        r"(?<![\d])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?![\d])", text)]
     # Hyphens join the same claim: "18-Dec-2027" and "Dec-18-2027"
     # printed a future check the spaced forms were refused for.
     found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
         rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)?-({month_names})\.?-(\d{{4}})(?!\d)",
-        p["proof"], re.IGNORECASE)]
+        text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
         rf"\b({month_names})\.?-(\d{{1,2}})(?:st|nd|rd|th)?-(\d{{4}})(?!\d)",
-        p["proof"], re.IGNORECASE)]
+        text, re.IGNORECASE)]
     # A month with a year is a date at month precision: "checked
     # Dec 2027" and "checked 2027-12" claim a check in a month
     # that had not started when the board was updated. The first
     # of the month stands for it, so the updated month itself and
     # the full dates above (which contain this shape) still pass.
     found += [(int(y), months[m.title()], 1) for m, y in re.findall(
-        rf"\b({month_names})\.? (\d{{4}})(?!\d)", p["proof"], re.IGNORECASE)]
+        rf"\b({month_names})\.? (\d{{4}})(?!\d)", text, re.IGNORECASE)]
     found += [(int(y), int(m), 1) for y, m in re.findall(
-        r"(?<![\d])(\d{4})-(\d{1,2})(?![-\d])", p["proof"])]
+        r"(?<![\d])(\d{4})-(\d{1,2})(?![-\d])", text)]
+    # A two-digit year is still a year: "18 Dec '27", "checked
+    # Dec '27", "18/12/27" and the month-first "12/2027" all
+    # printed a future check the four-digit forms were refused for.
+    found += [(2000 + int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.? '(\d{{2}})(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(2000 + int(y), months[m.title()], 1) for m, y in re.findall(
+        rf"\b({month_names})\.? '(\d{{2}})(?!\d)", text, re.IGNORECASE)]
+    found += [(2000 + int(y), int(m), int(d)) for d, m, y in re.findall(
+        r"(?<![\d])(\d{1,2})/(\d{1,2})/(\d{2})(?![\d])", text)]
+    found += [(int(y), int(m), 1) for m, y in re.findall(
+        r"(?<![\d/])(\d{1,2})/(\d{4})(?![\d])", text)]
+    found += [(int(y), int(m), 1) for y, m in re.findall(
+        r"(?<![\d])(\d{4})/(\d{1,2})(?![/\d])", text)]
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)
         except ValueError:
-            fail(f"{p['name']} proof carries a date that never existed: {year}-{month:02d}-{day:02d}")
+            fail(f"{p['name']} carries a date that never existed: {year}-{month:02d}-{day:02d}")
         if checked > updated_date:
-            fail(f"{p['name']} proof was checked {checked} after the board was updated {updated_date}")
+            fail(f"{p['name']} was checked {checked} after the board was updated {updated_date}")
         if checked < datetime.date(2000, 1, 1):
-            fail(f"{p['name']} proof was checked {checked}, before the projects it describes")
+            fail(f"{p['name']} was checked {checked}, before the projects it describes")
 
 rows = ""
 board_h = max(410, 104 + len(projects) * 44 + 20)
