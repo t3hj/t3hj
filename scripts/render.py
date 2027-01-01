@@ -624,6 +624,33 @@ for p in projects:
     found += [(int(y), 1, 1) for y in re.findall(
         r"\b(?:checked|verified|updated|as of)\s+(?:in\s+)?(\d{4})(?!\d)",
         text, re.IGNORECASE)]
+    # A quarter, season or part of a year is a date at that
+    # precision: "checked Q1 2027", "checked early 2027" and
+    # "checked spring 2027" printed a future check every
+    # month-and-year spelling was refused for. Each stands at
+    # its first month, like the month-year forms above.
+    found += [(int(y), (int(q) - 1) * 3 + 1, 1) for q, y in re.findall(
+        r"\bQ([1-4])\s+(\d{4})(?!\d)", text, re.IGNORECASE)]
+    found += [(int(y), (int(q) - 1) * 3 + 1, 1) for y, q in re.findall(
+        r"(?<!\d)(\d{4})\s+Q([1-4])\b", text, re.IGNORECASE)]
+    part_month = {"early": 1, "spring": 3, "mid": 6, "summer": 6,
+                  "autumn": 9, "fall": 9, "late": 10, "winter": 12}
+    found += [(int(y), part_month[part.lower()], 1) for part, y in re.findall(
+        r"\b(early|mid|late|spring|summer|autumn|fall|winter)\s+(\d{4})(?!\d)",
+        text, re.IGNORECASE)]
+    # A relative day cannot be proved from the file whenever it
+    # renders: "checked tomorrow", "checked next week" and
+    # "last checked today" printed a check dated by the reader's
+    # calendar, not the board's stamp. The explicit date is the
+    # honest spelling, so the relative one is refused outright.
+    if re.search(
+            r"\b(?:checked|verified|updated|as of)\s+(?:on\s+)?"
+            r"(?:today|yesterday|tomorrow|next\s+(?:week|month|year|"
+            r"monday|tuesday|wednesday|thursday|friday|saturday|sunday)|"
+            r"in\s+(?:a|an|\d+)\s+(?:days?|weeks?|months?|years?))\b",
+            text, re.IGNORECASE):
+        fail(f"{p['name']} carries a relative check date; "
+             "write the explicit date instead")
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)

@@ -881,3 +881,33 @@ class RenderRound56UrlTest(RenderTest):
             lambda s: s["projects"][3].update(
                 url="https://github.com/t3hj/agent-receipts"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRelativeDateTest(RenderTest):
+    def test_a_relative_or_quarter_date_is_still_a_date(self):
+        # Every absolute spelling was read, but "checked
+        # tomorrow", "checked next week" and "checked Q1 2027"
+        # printed a check that had not happened beside a 2026
+        # stamp. A relative day is unprovable from the file
+        # whenever it renders, so it is refused outright; a
+        # quarter, season or part of a year stands at its first
+        # month, like the month-year forms.
+        for proof in ("checked tomorrow", "checked next week",
+                      "checked next month", "checked next year",
+                      "verified in a week", "as of next Friday",
+                      "last checked today", "checked yesterday",
+                      "checked Q1 2027", "checked early 2027",
+                      "checked spring 2027", "checked winter 2027"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("checked Q4 2026", "checked late 2026",
+                      "checked autumn 2026", "checked 18 Dec 2026"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)
