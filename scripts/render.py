@@ -345,9 +345,12 @@ scores = {fold_name(r["repo"]): r["score"] for r in shopfront}
 for p in projects:
     # Name and status quote scores too, and a score quoted there
     # disagrees with its row exactly as one in the proof does.
+    # "100 of 100", "100 in 100" and the fraction slashes are
+    # the same denominator in other words: all three printed
+    # beside a 99/100 row unchecked.
     quoted = [figure for field in ("name", "status", "proof")
               for figure in re.findall(
-                  r"(?<![\d,])(\d{1,3})(?:\s*/\s*100|\s+out of\s+(?:100|(?:a|one)\s+hundred))(?!\d)", p[field])]
+                  r"(?<![\d,])(\d{1,3})(?:\s*[/\u2044\u2215]\s*100|\s+(?:out of|of|in)\s+(?:100|(?:a|one)\s+hundred))(?!\d)", p[field])]
     # A percent beside the score's own label, or the bare number
     # after it ("shopfront: 100"), is the same quote:
     # "shopfront 100%" printed beside a 99/100 row and passed.

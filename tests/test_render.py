@@ -613,3 +613,21 @@ class RenderRound45DateTest(RenderTest):
             last_y = max(int(y) for y in re.findall(r'<text x="\d+" y="(\d+)"', svg))
             self.assertLessEqual(height - last_y, 40, name)
             self.assertGreaterEqual(height - last_y, 20, name)
+
+
+class RenderRound52ScoreTest(RenderTest):
+    def test_a_score_denominator_in_other_words_must_agree(self):
+        # "100 of 100", "100 in 100" and the fraction slashes
+        # printed beside a 99/100 row unchecked: only the slash
+        # and "out of" spellings were read as scores.
+        for proof in ("100 of 100", "100 in 100",
+                      "100\u2044100", "100\u2215100"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][3].update(proof="99 of 100"))
+        self.assertEqual(result.returncode, 0, result.stderr)
