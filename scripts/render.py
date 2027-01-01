@@ -213,7 +213,11 @@ if len(set(repos)) != len(repos):
 # fault the Sillage figures are already checked for.
 scores = {r["repo"].strip().casefold(): r["score"] for r in shopfront}
 for p in projects:
-    quoted = re.findall(r"(?<![\d,])(\d{1,3})(?:\s*/\s*|\s+out of\s+)100(?!\d)", p["proof"])
+    # Name and status quote scores too, and a score quoted there
+    # disagrees with its row exactly as one in the proof does.
+    quoted = [figure for field in ("name", "status", "proof")
+              for figure in re.findall(
+                  r"(?<![\d,])(\d{1,3})(?:\s*/\s*|\s+out of\s+)100(?!\d)", p[field])]
     if not quoted:
         continue
     slug = re.sub(r"[^a-z0-9]+", "-", p["name"].strip().casefold()).strip("-")
@@ -221,7 +225,7 @@ for p in projects:
         fail(f"{p['name']} quotes a /100 score with no shopfront row behind it")
     for figure in quoted:
         if int(figure) != scores[slug]:
-            fail(f"{p['name']} proof quotes {figure}/100 but its shopfront row says {scores[slug]}/100")
+            fail(f"{p['name']} quotes {figure}/100 but its shopfront row says {scores[slug]}/100")
 # A dated row keeps its own date, but no row can have been checked
 # after the board was updated: "last checked 18 Dec 2027" beside an
 # updated stamp of 2026 printed a check that had not happened.

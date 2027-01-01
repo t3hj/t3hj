@@ -293,3 +293,9 @@ class RenderSourceShapeTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+    def test_a_score_quoted_in_the_status_must_agree_too(self):
+        result, before, after = self.render(
+            lambda s: s["projects"][3].update(status="marketplace · 50/100"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
