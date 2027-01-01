@@ -162,7 +162,14 @@ for p in projects:
         and not re.search(r"(?:^|\.)example\.(?:com|net|org)$", host) \
         and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
                 and not label.startswith("xn--") for label in labels)
-    if parsed is None or parsed.scheme != "https" or not host_ok or not port_ok \
+    # A dot segment or a doubled slash resolves to a different
+    # path than the text shows: "github.com/t3hj/../evil" and
+    # "github.com//t3hj" sat in the single source as the project
+    # link, percent-encoded spellings included.
+    path_ok = parsed is not None and "//" not in parsed.path and not any(
+        segment in (".", "..")
+        for segment in urllib.parse.unquote(parsed.path).split("/"))
+    if parsed is None or parsed.scheme != "https" or not host_ok or not port_ok or not path_ok \
             or parsed.username or parsed.password \
             or parsed.query or parsed.fragment or malformed \
             or any(c.isspace() for c in url) or board_width(decoded, 15) is None:

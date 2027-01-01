@@ -534,3 +534,15 @@ class RenderRound44ScoreTest(RenderTest):
                     lambda s, proof=proof: s["projects"][3].update(proof=proof))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderRound44HostTest(RenderTest):
+    def test_a_dot_segment_is_not_a_project_link(self):
+        for url in ("https://github.com/t3hj/../evil",
+                    "https://github.com/%2e%2e/evil",
+                    "https://github.com//t3hj"):
+            with self.subTest(url=url):
+                result, before, after = self.render(
+                    lambda s, url=url: s["projects"][0].update(url=url))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
