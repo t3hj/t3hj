@@ -145,8 +145,16 @@ for p in projects:
     # the other-script host in a coat — it reads as one name and
     # resolves as another.
     labels = host.split(".") if host else []
+    # A reserved name is not a public project link either:
+    # "foo.local", "foo.onion" and "example.com" are well-formed
+    # labels that no visitor can open as this project.
     host_ok = bool(host) and host.isascii() and not host_is_ip \
         and "." in host and len(host) <= 253 \
+        and labels[-1] not in {"local", "internal", "onion", "lan", "home",
+                              "corp", "intranet", "test", "invalid",
+                              "example", "alt", "localdomain", "arpa",
+                              "localhost"} \
+        and not re.search(r"(?:^|\.)example\.(?:com|net|org)$", host) \
         and all(re.fullmatch(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?", label)
                 and not label.startswith("xn--") for label in labels)
     if parsed is None or parsed.scheme != "https" or not host_ok or not port_ok \

@@ -450,3 +450,15 @@ class RenderRound42DateTest(RenderTest):
         result, _, _ = self.render(
             lambda s: s["projects"][3].update(proof="v0.1.0 \u00b7 shopfront 99/100"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound42HostTest(RenderTest):
+    def test_a_reserved_host_is_not_a_project_link(self):
+        for url in ("https://foo.local/Sillage/", "https://foo.internal/Sillage/",
+                    "https://foo.onion/Sillage/", "https://example.com/Sillage/",
+                    "https://foo.example.org/Sillage/"):
+            with self.subTest(url=url):
+                result, before, after = self.render(
+                    lambda s, url=url: s["projects"][0].update(url=url))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
