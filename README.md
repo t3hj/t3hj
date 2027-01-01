@@ -9,7 +9,7 @@
 
 **Stack:** Python · TypeScript · React · Node.js · Java · Spring Boot · PostgreSQL/Supabase · Docker · GitHub Actions
 
-> Fragrance wardrobe with 2,097 scents, football analytics, and two GitHub Marketplace tools — the numbers below are dated where they can go stale, and checkable, including the limits.
+> Fragrance wardrobe with 2,097 scents (31 Dec 2026), football analytics, and two GitHub Marketplace tools — the numbers below are dated where they can go stale, and checkable, including the limits.
 
 By day I teach robotics and coding as a Master Instructor — 500+ students, which is where the "explain it plainly, then prove it" habit comes from. The projects below started as my own problems: a fragrance wardrobe I actually use daily, FPL transfers I kept doing in a spreadsheet, and agent work I wanted receipts for.
 
