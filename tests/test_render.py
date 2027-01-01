@@ -720,3 +720,28 @@ class RenderRound54ScoreTest(RenderTest):
         result, _, _ = self.render(
             lambda s: s["projects"][1].update(proof="100 points"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound54DateTest(RenderTest):
+    def test_a_month_year_with_a_separator_is_still_a_date(self):
+        # "checked Dec-2027", "checked 2027/Dec", "checked
+        # Dec_2027" and the glued comma in "18 Dec,2027" printed
+        # a future check beside a 2026 stamp: only the spaced
+        # month-year and comma-space spellings were read.
+        for proof in ("checked Dec-2027", "checked 2027-Dec",
+                      "checked Dec/2027", "checked 2027/Dec",
+                      "checked Dec.2027", "checked 2027.Dec",
+                      "checked Dec_2027", "checked 2027_Dec",
+                      "checked 18 Dec,2027", "checked Dec 18,2027"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("checked Dec-2026", "checked 18 Dec,2026"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)

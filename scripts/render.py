@@ -435,11 +435,13 @@ for p in projects:
     # comma, and slash/dot/dash numeric forms are the same claim
     # again: "18th December 2027", "december 18 2027" and
     # "18/12/2027" all printed a future check beside a 2026 stamp.
+    # A comma glued to the year ("18 Dec,2027", "Dec 18,2027")
+    # is the same claim with the space left out.
     found = [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
-        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.?,? (\d{{4}})(?!\d)",
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.?(?:,\s*|\s+)(\d{{4}})(?!\d)",
         text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
-        rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{4}})(?!\d)",
+        rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?(?:,\s*|\s+)(\d{{4}})(?!\d)",
         text, re.IGNORECASE)]
     # "December the 18th, 2027" and "18th of December 2027" are
     # the same claim with the ordinal spelled into the sentence;
@@ -528,6 +530,14 @@ for p in projects:
         rf"\b({month_names})(\d{{4}})(?!\d)", text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], 1) for y, m in re.findall(
         rf"(?<!\d)(\d{{4}}) ({month_names})\b", text, re.IGNORECASE)]
+    # A separator joins a month and year the same way a space
+    # does: "checked Dec-2027", "checked 2027/Dec", "checked
+    # Dec_2027" and "checked 2027.Dec" printed a future check
+    # the spaced month-year was refused for.
+    found += [(int(y), months[m.title()], 1) for m, y in re.findall(
+        rf"\b({month_names})\.?[-/._](\d{{4}})(?!\d)", text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], 1) for y, m in re.findall(
+        rf"(?<!\d)(\d{{4}})[-/._]({month_names})\b", text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
         rf"(?<!\d)(\d{{1,2}})/({month_names})/(\d{{4}})(?!\d)", text, re.IGNORECASE)]
     found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
