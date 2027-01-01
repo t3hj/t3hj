@@ -631,3 +631,31 @@ class RenderRound52ScoreTest(RenderTest):
         result, _, _ = self.render(
             lambda s: s["projects"][3].update(proof="99 of 100"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderScoreQualifierTest(RenderTest):
+    def test_a_qualified_score_must_not_claim_more_or_less(self):
+        # "over 99/100", "nearly 99/100" and "99+/100" printed
+        # beside a 99/100 row unchecked: the figure agreed and
+        # the qualifier quietly claimed a different score, the
+        # same fault the Sillage figures are already refused for.
+        # A fullwidth denominator ("99/１００") was not read as a
+        # score at all, and a bare percent in a scored project's
+        # proof ("linted 100%") quoted the score in other units.
+        for proof in ("shopfront over 99/100", "shopfront nearly 99/100",
+                      "shopfront 99+/100", "shopfront 99/100+",
+                      "shopfront ~99/100", "shopfront approx. 99/100",
+                      "shopfront 100/１００", "linted 100%",
+                      "linted 100 percent"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("shopfront 99/100", "linted 99%"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)

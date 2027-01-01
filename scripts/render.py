@@ -348,26 +348,50 @@ for p in projects:
     # "100 of 100", "100 in 100" and the fraction slashes are
     # the same denominator in other words: all three printed
     # beside a 99/100 row unchecked.
-    quoted = [figure for field in ("name", "status", "proof")
-              for figure in re.findall(
-                  r"(?<![\d,])(\d{1,3})(?:\s*[/\u2044\u2215]\s*100|\s+(?:out of|of|in)\s+(?:100|(?:a|one)\s+hundred))(?!\d)", p[field])]
-    # A percent beside the score's own label, or the bare number
-    # after it ("shopfront: 100"), is the same quote:
-    # "shopfront 100%" printed beside a 99/100 row and passed.
-    quoted += [figure for field in ("name", "status", "proof")
-               for figure in re.findall(
-                   # "score of 100", "scored 100" and "shopfront
-                   # \u2014 100" are the bare score in other words.
-                   r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?(?:of\s+)?(\d{1,3})(?:\s*(?:%|percent\b)|(?![\d/]))",
-                   p[field], re.IGNORECASE)]
+    # A qualifier claims a different score with the right figure
+    # ("over 99/100", "nearly 99/100", "99+/100"), a fullwidth
+    # denominator ("99/\uff11\uff10\uff10") was not read as a score
+    # at all, and a bare percent in a scored project's proof
+    # ("linted 100%") quoted the score in other units: all
+    # printed beside the row unchecked, the same faults the
+    # Sillage figures are already refused for. Compatibility
+    # spelling folds before judging, as it does for the figures.
+    slug = re.sub(r"[^a-z0-9]+", "-", fold_name(p["name"])).strip("-")
+    quoted = []
+    for field in ("name", "status", "proof"):
+        text = unicodedata.normalize("NFKC", p[field]).translate(DIGIT_FOLD)
+        quoted += [(qualifier, figure, plus or trailing)
+                   for qualifier, figure, plus, trailing in re.findall(
+                       r"(?<![\d,])((?:over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s*)?(\d{1,3})(\+?)"
+                       r"(?:\s*[/\u2044\u2215]\s*100|\s+(?:out of|of|in)\s+(?:100|(?:a|one)\s+hundred))(\+?)(?!\d)",
+                       text, re.IGNORECASE)]
+        # A percent beside the score's own label, or the bare number
+        # after it ("shopfront: 100"), is the same quote:
+        # "shopfront 100%" printed beside a 99/100 row and passed.
+        quoted += [(qualifier, figure, plus)
+                   for qualifier, figure, plus in re.findall(
+                       # "score of 100", "scored 100" and "shopfront
+                       # \u2014 100" are the bare score in other words.
+                       r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?"
+                       r"(?:(over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s+)?(?:of\s+)?(\d{1,3})(\+?)"
+                       r"(?:\s*(?:%|percent\b)|(?![\d/]))",
+                       text, re.IGNORECASE)]
+        if slug in scores:
+            # A scored project quoting any percent quotes its
+            # score in other units; an unscored project may still
+            # be 100% deterministic.
+            quoted += [(qualifier, figure, plus)
+                       for qualifier, figure, plus in re.findall(
+                           r"(?<![\d,])((?:over|more than|nearly|almost|approx\.?|approximately|around|about|~)\s*)?"
+                           r"(\d{1,3})(\+?)\s*(?:%|percent\b)",
+                           text, re.IGNORECASE)]
     if not quoted:
         continue
-    slug = re.sub(r"[^a-z0-9]+", "-", fold_name(p["name"])).strip("-")
     if slug not in scores:
         fail(f"{p['name']} quotes a /100 score with no shopfront row behind it")
-    for figure in quoted:
-        if int(figure) != scores[slug]:
-            fail(f"{p['name']} quotes {figure}/100 but its shopfront row says {scores[slug]}/100")
+    for qualifier, figure, plus in quoted:
+        if qualifier or plus or int(figure) != scores[slug]:
+            fail(f"{p['name']} quotes {qualifier or ''}{figure}{plus}/100 but its shopfront row says {scores[slug]}/100")
 # "Sept" is September too: "18 Sept 2027" printed a future
 # check the "Sep" spelling was refused for.
 # A dated row keeps its own date, but no row can have been checked
