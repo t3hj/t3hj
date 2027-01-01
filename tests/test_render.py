@@ -200,6 +200,11 @@ class RenderSourceShapeTest(RenderTest):
             lambda s: s["projects"][0].update(url="https://example.com/%zz"),
             lambda s: s["projects"][0].update(url="https://example.com/?token=abc"),
             lambda s: s["projects"][0].update(url="https://example.com/#access_token=abc"),
+            lambda s: s["projects"][0].update(url="https://example.com:99999/"),
+            lambda s: s["projects"][0].update(url="https://\u0435xample.com/"),
+            lambda s: s["projects"][0].update(url="https://127.0.0.1/"),
+            lambda s: s["projects"][0].update(url="https://example.com./"),
+            lambda s: s["projects"][1].update(proof="\u2665" * 60),
             lambda s: s["projects"][0].update(status=42),
             lambda s: s["projects"][0].pop("url"),
         ):

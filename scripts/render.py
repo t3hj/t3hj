@@ -1,4 +1,4 @@
-import datetime, json, pathlib, re, sys, unicodedata, urllib.parse
+import datetime, ipaddress, json, pathlib, re, sys, unicodedata, urllib.parse
 root = pathlib.Path(__file__).resolve().parents[1]
 s = json.loads((root / "status.json").read_text())
 
@@ -25,6 +25,11 @@ def board_width(text, font_px, bold=False):
         if unicodedata.combining(c):
             return 0
         if unicodedata.east_asian_width(c) in "WF":
+            return 1.0
+        # Symbols draw about an em wide whatever their class says:
+        # 60 hearts estimated at a third of an em each fitted the
+        # proof column on paper and ran off the board in pixels.
+        if unicodedata.category(c) in ("So", "Sm"):
             return 1.0
         if c == " ":
             return 0.28
@@ -105,8 +110,25 @@ for p in projects:
     # plain link carries neither.
     decoded = urllib.parse.unquote(url) if isinstance(url, str) else ""
     malformed = isinstance(url, str) and bool(re.search(r"%(?![0-9a-fA-F]{2})", url))
-    if parsed is None or parsed.scheme != "https" or not parsed.hostname \
-            or "." not in parsed.hostname or parsed.username or parsed.password \
+    # A port outside 0-65535 is a link that cannot open, a host in
+    # another script can read as a familiar name it is not, and an
+    # IP literal (127.0.0.1 above all) is not a public project
+    # link however plain its spelling.
+    try:
+        port_ok = parsed is not None and (parsed.port is None or 0 < parsed.port <= 65535)
+    except ValueError:
+        port_ok = False
+    host = parsed.hostname if parsed else None
+    try:
+        ipaddress.ip_address(host or "")
+        host_is_ip = True
+    except ValueError:
+        host_is_ip = False
+    host_ok = bool(host) and host.isascii() and not host_is_ip \
+        and "." in host and not host.startswith((".", "-")) \
+        and not host.endswith((".", "-")) and ".." not in host
+    if parsed is None or parsed.scheme != "https" or not host_ok or not port_ok \
+            or parsed.username or parsed.password \
             or parsed.query or parsed.fragment or malformed \
             or any(c.isspace() for c in url) or board_width(decoded, 15) is None:
         fail(f"url for {p['name']} must be a plain https link: {url!r}")
