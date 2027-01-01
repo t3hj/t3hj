@@ -78,7 +78,7 @@ small verified fixes only. I do not trade stars or follows.
 
 ## Try the proof tools
 
-| Agent Receipts — record, verify, tamper fails | Repo Shopfront Linter — 41/100 to 99/100 |
+| Agent Receipts — record, verify, tamper fails | Repo Shopfront Linter — 41/100 to 99/100 (checked 31 Dec 2026) |
 |---|---|
 | ![Agent Receipts demo](assets/demo/agent-receipts.gif) | ![Repo Shopfront Linter demo](assets/demo/shopfront.gif) |
 

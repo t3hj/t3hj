@@ -36,5 +36,12 @@ class ReadmeClaimsTest(unittest.TestCase):
         self.assertIn("![Shopfront self-check scores for", README)
 
 
+    def test_shopfront_heading_score_carries_its_date(self):
+        # The demo heading read "41/100 to 99/100" with no date:
+        # the 99 is a snapshot that goes stale in silence, unlike
+        # every other figure on the page.
+        self.assertIn("41/100 to 99/100 (checked 31 Dec 2026)", README)
+
+
 if __name__ == "__main__":
     unittest.main()
