@@ -496,3 +496,15 @@ class RenderRound43DateTest(RenderTest):
         result, _, _ = self.render(
             lambda s: s["projects"][3].update(proof="v0.1.0 \u00b7 shopfront 99/100"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound43HostTest(RenderTest):
+    def test_a_numeric_ending_or_unbounded_link_is_not_a_project_link(self):
+        for url in ("https://foo.123/Sillage/", "https://foo.x/Sillage/",
+                    "https://foo.c/Sillage/",
+                    "https://github.com/" + "a" * 5000):
+            with self.subTest(url=url[:40]):
+                result, before, after = self.render(
+                    lambda s, url=url: s["projects"][0].update(url=url))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)

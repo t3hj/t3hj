@@ -148,8 +148,13 @@ for p in projects:
     # A reserved name is not a public project link either:
     # "foo.local", "foo.onion" and "example.com" are well-formed
     # labels that no visitor can open as this project.
+    # A numeric or one-letter ending is no public suffix, and a
+    # link of five thousand characters is ballast in the single
+    # source, however plain its host: both sat there waiting to
+    # be copied as the project link.
     host_ok = bool(host) and host.isascii() and not host_is_ip \
-        and "." in host and len(host) <= 253 \
+        and "." in host and len(host) <= 253 and len(url) <= 500 \
+        and re.fullmatch(r"[a-z]{2,}", labels[-1]) \
         and labels[-1] not in {"local", "internal", "onion", "lan", "home",
                               "corp", "intranet", "test", "invalid",
                               "example", "alt", "localdomain", "arpa",
