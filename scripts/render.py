@@ -502,7 +502,9 @@ for p in projects:
             fail(f"{p['name']} was checked {checked}, before the projects it describes")
 
 rows = ""
-board_h = max(410, 104 + len(projects) * 44 + 20)
+# No tall minimum: six rows ended at y=324 on a 410 board,
+# leaving 86px of empty board under the last row.
+board_h = 104 + max(0, len(projects) - 1) * 44 + 36
 for i, p in enumerate(projects):
     y = 104 + i * 44
     rows += (f'<circle cx="42" cy="{y-6}" r="6" fill="#c9a227"/>'
@@ -522,7 +524,7 @@ for i, r in enumerate(shopfront):
              f'<rect x="300" y="{y-16}" width="420" height="18" rx="9" fill="#223328"/>'
              f'<rect x="300" y="{y-16}" width="{w}" height="18" rx="9" fill="#c9a227"/>'
              f'<text x="735" y="{y}" fill="#c9a227" font-size="17" font-weight="700">{score}/100</text>')
-shop_h = 96 + len(shopfront) * 52
+shop_h = 96 + max(0, len(shopfront) - 1) * 52 + 36
 # The proof board stamps its updated date in the image; this
 # board did not, so its scores cropped alone were undated.
 svg2 = (f'<svg xmlns="http://www.w3.org/2000/svg" width="820" height="{shop_h}" viewBox="0 0 820 {shop_h}">'

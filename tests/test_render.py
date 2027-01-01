@@ -599,3 +599,17 @@ class RenderRound45DateTest(RenderTest):
                 result, before, after = self.render(mutate)
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+    def test_boards_end_shortly_after_the_last_row(self):
+        # The proof board kept a 410 minimum from a taller layout:
+        # six rows ended at y=324 and 86px of empty board sat
+        # under them in every render of the profile.
+        import re
+        result, _, after = self.render(lambda s: None)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        for name in ("proof-board.svg", "shopfront.svg"):
+            svg = after[name]
+            height = int(re.search(r'height="(\d+)"', svg).group(1))
+            last_y = max(int(y) for y in re.findall(r'<text x="\d+" y="(\d+)"', svg))
+            self.assertLessEqual(height - last_y, 40, name)
+            self.assertGreaterEqual(height - last_y, 20, name)
