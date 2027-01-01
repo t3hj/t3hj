@@ -352,6 +352,12 @@ for p in projects:
     # future check the slashed spelling was refused for.
     found += [(2000 + int(y), int(m), int(d)) for d, m, y in re.findall(
         r"(?<![\d-])(\d{1,2})-(\d{1,2})-(\d{2})(?![\d-])", text)]
+    # Dots join the short form too: "checked 18.12.27" printed a
+    # future check the slashed and hyphenated spellings were
+    # refused for. Two digits each side, or a version number
+    # ("v0.1.0") reads as a date.
+    found += [(2000 + int(y), int(m), int(d)) for d, m, y in re.findall(
+        r"(?<![\d.])(\d{2})\.(\d{2})\.(\d{2})(?![\d.])", text)]
     found += [(int(y), int(m), 1) for m, y in re.findall(
         r"(?<![\d/])(\d{1,2})/(\d{4})(?![\d])", text)]
     found += [(int(y), int(m), 1) for y, m in re.findall(

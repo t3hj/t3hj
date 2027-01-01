@@ -439,3 +439,14 @@ class RenderRound42FiguresTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+
+class RenderRound42DateTest(RenderTest):
+    def test_a_dotted_short_date_is_a_claim_too(self):
+        result, before, after = self.render(
+            lambda s: s["projects"][1].update(proof="checked 18.12.27"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][3].update(proof="v0.1.0 \u00b7 shopfront 99/100"))
+        self.assertEqual(result.returncode, 0, result.stderr)
