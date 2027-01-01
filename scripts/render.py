@@ -273,10 +273,19 @@ if sillage is not None:
     # images are the same claims in other words: "catalogue of
     # 2,098", "588 articles" and "135 bottle images" printed
     # beside the right figures and passed.
-    for figure, label in ((sillage["scents"], r"(?:scents?|fragrances?|perfumes?|catalogue entries|entries in the catalogue)"),
-                          (sillage["guides"], r"(?:fragrance )?(?:guides?|articles?)"),
-                          (sillage["photos"], r"(?:verified )?(?:bottle )?(?:photos?|images?|pictures?)(?: of bottles)?")):
-        for p in projects:
+    # Brands is carried but not rendered, so nothing read it:
+    # "999 brands" in the Sillage row printed beside the carried
+    # figure unchecked. It is checked in the Sillage row only --
+    # another project's brands are its own claim -- and only for
+    # agreement with the carried figure, whose own truth is not
+    # this renderer's to invent.
+    figure_rows = [(sillage["scents"], r"(?:scents?|fragrances?|perfumes?|catalogue entries|entries in the catalogue)", projects),
+                   (sillage["guides"], r"(?:fragrance )?(?:guides?|articles?)", projects),
+                   (sillage["photos"], r"(?:verified )?(?:bottle )?(?:photos?|images?|pictures?)(?: of bottles)?", projects)]
+    if "brands" in sillage:
+        figure_rows.append((sillage["brands"], r"brands?", sillage_rows))
+    for figure, label, rows in figure_rows:
+        for p in rows:
             for field in ("name", "status", "proof"):
                 # Hyphenated and label-first spellings are the same
                 # claim: "2,098-scents" and "scents: 2,098" printed

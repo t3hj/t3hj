@@ -659,3 +659,30 @@ class RenderScoreQualifierTest(RenderTest):
                     lambda s, proof=proof: s["projects"][3].update(
                         proof=proof))
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderBrandsFigureTest(RenderTest):
+    def test_a_brands_figure_in_the_sillage_row_must_agree(self):
+        # Brands is carried in status.json but not rendered, so
+        # no check ever read it: "999 brands" in the Sillage
+        # proof printed beside the carried figure unchecked, a
+        # claim in the single source waiting to be quoted. The
+        # check only enforces agreement with the carried figure;
+        # whether that figure itself is right stays Tehj's call.
+        status = json.loads((ROOT / "status.json").read_text())
+        brands = status["sillage"]["brands"]
+        base = status["projects"][0]["proof"]
+        for proof in (f"{base} · 999 brands",
+                      f"{base} · brands: 999",
+                      f"{base} · over {brands} brands",
+                      f"{base} · {brands}+ brands"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][0].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][0].update(
+                proof=f"{base} · {brands} brands"))
+        self.assertEqual(result.returncode, 0, result.stderr)
