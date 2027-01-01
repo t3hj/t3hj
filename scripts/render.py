@@ -353,6 +353,10 @@ if len(set(repos)) != len(repos):
 # A score spelled out is the same score: "one hundred percent"
 # and "a hundred points" printed beside a 99/100 row, and
 # "ninety-nine out of a hundred" agreed with it unchecked.
+# A bare "hundred percent" needs no article to claim the same,
+# and a hyphen joins the unit the way a space does:
+# "100-percent" and "one-hundred-percent" printed beside the
+# row while only the spaced spellings were read.
 WORD_ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
              "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
              "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
@@ -360,7 +364,7 @@ WORD_ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
              "seventeen": 17, "eighteen": 18, "nineteen": 19}
 WORD_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
              "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
-WORD_NUMBER = (r"(?:(?:a|one)[\s-]+hundred|(?:"
+WORD_NUMBER = (r"(?:(?:a|one)[\s-]+hundred|hundred|(?:"
                + "|".join(WORD_TENS) + r")(?:[-\s](?:"
                + "|".join(list(WORD_ONES)[1:10]) + r"))?|"
                + "|".join(sorted(WORD_ONES, key=len, reverse=True)) + r")")
@@ -412,7 +416,7 @@ for p in projects:
                        # \u2014 100" are the bare score in other words.
                        r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?"
                        rf"(?:({qualifier})\s*)?(?:of\s+)?(\d{{1,3}})(\+?)"
-                       r"(?:\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b)|(?![\d/]))",
+                       r"(?:[\s-]*(?:%|percent\b|per[-\s]cent\b|pct\.?\b)|(?![\d/]))",
                        text, re.IGNORECASE)]
         quoted += [(qualifier, str(word_value(figure)), "")
                    for qualifier, figure in re.findall(
@@ -423,7 +427,7 @@ for p in projects:
                    for qualifier, figure in re.findall(
                        r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?"
                        rf"(?:({qualifier})\s*)?(?:of\s+)?\b({WORD_NUMBER})\b"
-                       r"(?:\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)|(?![\d/]))",
+                       r"(?:[\s-]*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)|(?![\d/]))",
                        text, re.IGNORECASE)]
         if slug in scores:
             # A scored project quoting any percent quotes its
@@ -433,13 +437,13 @@ for p in projects:
             quoted += [(qualifier, figure, plus)
                        for qualifier, figure, plus in re.findall(
                            rf"(?<![\d,])({qualifier}\s*)?"
-                           r"(\d{1,3})(\+?)\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)",
+                           r"(\d{1,3})(\+?)[\s-]*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)",
                            text, re.IGNORECASE)]
         if slug in scores:
             quoted += [(qualifier, str(word_value(figure)), "")
                        for qualifier, figure in re.findall(
                            rf"(?<![\d,])({qualifier}\s*)?\b({WORD_NUMBER})\b"
-                           r"\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)",
+                           r"[\s-]*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)",
                            text, re.IGNORECASE)]
     if not quoted:
         continue

@@ -801,3 +801,32 @@ class RenderRound55DateTest(RenderTest):
                     lambda s, proof=proof: s["projects"][1].update(
                         proof=proof))
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound56ScoreTest(RenderTest):
+    def test_a_hyphenated_or_bare_hundred_score_must_agree(self):
+        # "100-percent", "one-hundred-percent" and a bare
+        # "hundred percent" printed beside a 99/100 row: the
+        # percent checks wanted a space before the unit and an
+        # article before the hundred, and both spellings walked
+        # past them.
+        for proof in ("100-percent", "100-per-cent",
+                      "one-hundred-percent", "hundred percent",
+                      "hundred points", "score: hundred"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("99-percent", "ninety-nine-percent"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)
+        # An unscored project's hyphenated percent is its own.
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(
+                proof="100-percent deterministic"))
+        self.assertEqual(result.returncode, 0, result.stderr)
