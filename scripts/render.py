@@ -396,6 +396,17 @@ for p in projects:
     found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
         rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{4}})(?!\d)",
         text, re.IGNORECASE)]
+    # "December the 18th, 2027" and "18th of December 2027" are
+    # the same claim with the ordinal spelled into the sentence;
+    # the month-year shape below only caught them at month
+    # precision, so a day after the updated stamp in the same
+    # month printed as checked.
+    found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})\.? the (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{4}})(?!\d)",
+        text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th) of ({month_names})\.?,? (\d{{4}})(?!\d)",
+        text, re.IGNORECASE)]
     found += [(int(y), int(m), int(d)) for y, m, d in re.findall(
         r"(?<![\d])(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?![\d])", text)]
     # UK order, as every dated row here is written.

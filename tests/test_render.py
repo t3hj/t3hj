@@ -584,3 +584,18 @@ class RenderRound45FigureTest(RenderTest):
             lambda s: s["projects"][1].update(
                 proof="2.097k scents in the catalogue"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound45DateTest(RenderTest):
+    def test_an_ordinal_in_a_sentence_is_still_a_date(self):
+        for proof in ("checked December the 18th, 2027",
+                      "checked 20th of December 2026"):
+            with self.subTest(proof=proof):
+                # The second is after an 18 Dec stamp in its month.
+                def mutate(s, proof=proof):
+                    s["projects"][1].update(proof=proof)
+                    if "2026" in proof:
+                        s.update(updated="2026-12-18")
+                result, before, after = self.render(mutate)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
