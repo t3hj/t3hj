@@ -97,6 +97,21 @@ class RenderHonestyTest(RenderTest):
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
 
+    def test_a_conflicting_sillage_figure_anywhere_is_refused(self):
+        # The right figure being present too does not excuse the
+        # wrong one printed beside it, or in another row.
+        for mutate in (
+            lambda s: s["projects"][0].update(
+                proof="2,098 scents \u00b7 2,097 scents \u00b7 587 guides \u00b7 134 verified bottle photos"),
+            lambda s: s["projects"][1].update(
+                proof="2,098 scents \u00b7 last checked 18 Dec 2026"),
+            lambda s: s["projects"][1].update(
+                proof="588 guides \u00b7 last checked 18 Dec 2026"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
+
     def test_wide_control_and_renamed_duplicate_rows_are_refused(self):
         for mutate in (
             # 20 wide glyphs are 40 columns on a 28-column board.

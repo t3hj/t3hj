@@ -160,6 +160,17 @@ if sillage is not None:
         # could disagree with itself while passing this check.
         if not re.search(rf"(?<![\d,]){figure:,} {re.escape(label)}(?!\d)", proof):
             fail(f"Sillage proof line does not carry {figure:,} {label}")
+    # Carrying the right figure is not agreeing with it: "2,098
+    # scents" printed beside "2,097 scents" (or in another row
+    # entirely) passed because the right number was also present.
+    # Every quoted figure with one of these labels, anywhere on
+    # the board, must be the figure it claims to be.
+    for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
+                          (sillage["photos"], "verified bottle photos")):
+        for p in projects:
+            for quoted in re.findall(rf"(?<![\d,])(\d[\d,]*) {re.escape(label)}(?!\d)", p["proof"]):
+                if int(quoted.replace(",", "")) != figure:
+                    fail(f"{p['name']} proof quotes {quoted} {label} but the figure is {figure:,}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
     fail("shopfront must be a non-empty list")
