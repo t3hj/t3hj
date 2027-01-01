@@ -203,6 +203,18 @@ class RenderCrossCheckTest(RenderTest):
 
 
 class RenderSourceShapeTest(RenderTest):
+    def test_a_plain_host_has_plain_labels(self):
+        for url in ("https://exam_ple.com/",
+                    "https://" + "a" * 70 + ".com/",
+                    "https://xn--80ak6aa92e.com/",
+                    "https://-example.com/",
+                    "https://example-.com/"):
+            with self.subTest(url=url):
+                result, before, after = self.render(
+                    lambda s, url=url: s["projects"][0].update(url=url))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+
     def test_hyphen_and_month_year_dates_are_dates(self):
         for proof in ("last checked 18-Dec-2027",
                       "last checked Dec-18-2027",
