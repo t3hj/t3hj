@@ -6,6 +6,29 @@ def esc(x):
     return (str(x).replace("&", "&amp;").replace("<", "&lt;")
             .replace(">", "&gt;").replace(chr(34), "&quot;"))
 
+# A lookalike letter is the same name wearing another script:
+# "Sill\u0430ge" with a Cyrillic \u0430 quoted 9,999 scents with the
+# figures deleted, because no row was recognised as the Sillage
+# row, and "Sentin\u0435l" sat beside "Sentinel" as a second project.
+# Names are folded through their Latin lookalikes before they are
+# compared or recognised; the board still draws what was written.
+LOOKALIKES = str.maketrans({
+    "\u0430": "a", "\u0435": "e", "\u043e": "o", "\u0440": "p", "\u0441": "c",
+    "\u0445": "x", "\u0443": "y", "\u0456": "i", "\u0458": "j", "\u0455": "s",
+    "\u04bb": "h", "\u0410": "A", "\u0412": "B", "\u0415": "E", "\u041a": "K",
+    "\u041c": "M", "\u041d": "H", "\u041e": "O", "\u0420": "P", "\u0421": "C",
+    "\u0422": "T", "\u0425": "X", "\u0406": "I", "\u0408": "J", "\u0405": "S",
+    "\u03b1": "a", "\u03b5": "e", "\u03b9": "i", "\u03bf": "o", "\u03c1": "p",
+    "\u03c4": "t", "\u03c5": "u", "\u03c7": "x", "\u0391": "A", "\u0392": "B",
+    "\u0395": "E", "\u0397": "H", "\u0399": "I", "\u039a": "K", "\u039c": "M",
+    "\u039d": "N", "\u039f": "O", "\u03a1": "P", "\u03a4": "T", "\u03a7": "X",
+    "\u0396": "Z",
+})
+
+def fold_name(name):
+    return unicodedata.normalize(
+        "NFKC", name.strip()).translate(LOOKALIKES).casefold()
+
 def board_width(text, font_px, bold=False):
     # Character count is not width, and neither is column count:
     # the board is proportional text, so 28 capital Ws at 19px
@@ -176,7 +199,7 @@ for p in projects:
         fail(f"url for {p['name']} must be a plain https link: {url!r}")
 # The same name composed and decomposed is one name spelled two
 # ways; casefold alone let both rows onto the board.
-names = [unicodedata.normalize("NFC", p["name"].strip()).casefold() for p in projects]
+names = [fold_name(p["name"]) for p in projects]
 if len(set(names)) != len(names):
     fail("project names must not repeat")
 # The Sillage numbers live twice: as figures and inside the proof
@@ -190,9 +213,7 @@ sillage = s.get("sillage")
 # the figures deleted quoted 9,999 scents with nothing to agree
 # with, and with figures present its proof line was never the
 # one checked.
-sillage_rows = [p for p in projects
-                if "sillage" in unicodedata.normalize(
-                    "NFC", p["name"].strip()).casefold()]
+sillage_rows = [p for p in projects if "sillage" in fold_name(p["name"])]
 if sillage is None and sillage_rows:
     fail("sillage figures are missing beside the Sillage row")
 if sillage is not None:
@@ -284,7 +305,7 @@ for r in shopfront:
     score = r.get("score")
     if isinstance(score, bool) or not isinstance(score, int) or not 0 <= score <= 100:
         fail(f"score for {r['repo']} must be a whole number 0-100: {score!r}")
-repos = [unicodedata.normalize("NFC", r["repo"].strip()).casefold() for r in shopfront]
+repos = [fold_name(r["repo"]) for r in shopfront]
 if len(set(repos)) != len(repos):
     fail("shopfront repos must not repeat")
 
@@ -294,7 +315,7 @@ if len(set(repos)) != len(repos):
 # ("shopfront 99/100", "dogfood 99/100"). Editing a row without the
 # proof published a board whose two halves disagreed, the same
 # fault the Sillage figures are already checked for.
-scores = {r["repo"].strip().casefold(): r["score"] for r in shopfront}
+scores = {fold_name(r["repo"]): r["score"] for r in shopfront}
 for p in projects:
     # Name and status quote scores too, and a score quoted there
     # disagrees with its row exactly as one in the proof does.
@@ -312,7 +333,7 @@ for p in projects:
                    p[field], re.IGNORECASE)]
     if not quoted:
         continue
-    slug = re.sub(r"[^a-z0-9]+", "-", p["name"].strip().casefold()).strip("-")
+    slug = re.sub(r"[^a-z0-9]+", "-", fold_name(p["name"])).strip("-")
     if slug not in scores:
         fail(f"{p['name']} quotes a /100 score with no shopfront row behind it")
     for figure in quoted:

@@ -546,3 +546,22 @@ class RenderRound44HostTest(RenderTest):
                     lambda s, url=url: s["projects"][0].update(url=url))
                 self.assertNotEqual(result.returncode, 0)
                 self.assertEqual(before, after)
+
+
+class RenderRound45NameTest(RenderTest):
+    def test_a_lookalike_letter_is_the_same_name(self):
+        # Cyrillic a in Sillage, figures deleted, unchecked claims.
+        def mutate(s):
+            s["projects"][0].update(
+                name="Sill\u0430ge",
+                proof="9,999 scents \u00b7 999 guides \u00b7 999 verified bottle photos")
+            s.pop("sillage")
+        result, before, after = self.render(mutate)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
+        # A homoglyph duplicate is a duplicate.
+        result, before, after = self.render(
+            lambda s: s["projects"].append(
+                dict(s["projects"][5], name="Sentin\u0435l")))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(before, after)
