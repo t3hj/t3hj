@@ -63,6 +63,11 @@ def fail(message):
 # update leaves the published pair exactly as it was.
 if not isinstance(s, dict):
     fail("top level must be an object")
+# Unknown fields are claims nobody checked: an extra "claim" or
+# per-project note sat in the single source waiting to be quoted
+# while every rendered field was guarded. The shape is the shape.
+if set(s) - {"updated", "projects", "shopfront", "sillage"}:
+    fail(f"unknown top-level fields: {sorted(set(s) - {'updated', 'projects', 'shopfront', 'sillage'})}")
 updated = s.get("updated")
 if not isinstance(updated, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
     fail("updated must be a YYYY-MM-DD date")
@@ -84,6 +89,8 @@ if not isinstance(projects, list) or not projects:
 for p in projects:
     if not isinstance(p, dict):
         fail("each project must be an object")
+    if set(p) - {"name", "status", "proof", "url"}:
+        fail(f"unknown fields for {p.get('name')!r}: {sorted(set(p) - {'name', 'status', 'proof', 'url'})}")
     # Fixed columns, no wrapping: a long name or proof line runs
     # off the 900-wide board or into the next column, silently.
     # Name column: x=62 to the proof column at x=330, 19px bold.
@@ -162,6 +169,8 @@ if sillage is None and any(
 if sillage is not None:
     if not isinstance(sillage, dict):
         fail("sillage must be an object")
+    if set(sillage) - {"scents", "guides", "brands", "photos"}:
+        fail(f"unknown sillage fields: {sorted(set(sillage) - {'scents', 'guides', 'brands', 'photos'})}")
     for key in ("scents", "guides", "photos"):
         value = sillage.get(key)
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
@@ -211,6 +220,8 @@ if not isinstance(shopfront, list) or not shopfront:
 for r in shopfront:
     if not isinstance(r, dict):
         fail("each shopfront row must be an object")
+    if set(r) - {"repo", "score"}:
+        fail(f"unknown fields for {r.get('repo')!r}: {sorted(set(r) - {'repo', 'score'})}")
     # Repo column: x=36 to the bar at x=300, less a margin, 16px.
     if not isinstance(r.get("repo"), str) or not r["repo"].strip() or board_width(r["repo"], 16) is None or board_width(r["repo"], 16) > 252:
         fail(f"shopfront repo must fit its column: {r.get('repo')!r}")

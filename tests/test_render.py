@@ -329,3 +329,16 @@ class RenderMissingFiguresTest(RenderTest):
         result, before, after = self.render(lambda s: s.pop("sillage"))
         self.assertNotEqual(result.returncode, 0)
         self.assertEqual(before, after)
+
+
+class RenderShapeTest(RenderTest):
+    def test_unknown_fields_are_refused(self):
+        for mutate in (
+            lambda s: s.update(claim="12+ merged PRs"),
+            lambda s: s["projects"][0].update(extra="2,098 scents"),
+            lambda s: s["shopfront"][0].update(stars=50),
+            lambda s: s["sillage"].update(users=9999),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
