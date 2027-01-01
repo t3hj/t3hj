@@ -170,6 +170,13 @@ class RenderSourceShapeTest(RenderTest):
             lambda s: s["projects"][0].update(url="javascript:alert(1)"),
             lambda s: s["projects"][0].update(url="https://user:pass@example.com/"),
             lambda s: s["projects"][0].update(url="https://exam\u200bple.com/"),
+            # The same mark percent-encoded, a NUL in the path, a
+            # malformed escape, and a token in query or fragment.
+            lambda s: s["projects"][0].update(url="https://exam%E2%80%8Bple.com/"),
+            lambda s: s["projects"][0].update(url="https://example.com/%00"),
+            lambda s: s["projects"][0].update(url="https://example.com/%zz"),
+            lambda s: s["projects"][0].update(url="https://example.com/?token=abc"),
+            lambda s: s["projects"][0].update(url="https://example.com/#access_token=abc"),
             lambda s: s["projects"][0].update(status=42),
             lambda s: s["projects"][0].pop("url"),
         ):

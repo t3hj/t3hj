@@ -96,9 +96,19 @@ for p in projects:
         fail(f"status for {p['name']} must be plain text")
     url = p.get("url")
     parsed = urllib.parse.urlparse(url) if isinstance(url, str) else None
+    # Percent-encoding is the same mark in a coat: %E2%80%8B in the
+    # host passed every check here while pointing at a different
+    # host than the text shows, and %00 rode in the path. Decode
+    # before judging; a malformed escape is not a plain link. A
+    # query or fragment can carry a token (?token=, #access_token=)
+    # into the single source README links get copied from, so a
+    # plain link carries neither.
+    decoded = urllib.parse.unquote(url) if isinstance(url, str) else ""
+    malformed = isinstance(url, str) and bool(re.search(r"%(?![0-9a-fA-F]{2})", url))
     if parsed is None or parsed.scheme != "https" or not parsed.hostname \
             or "." not in parsed.hostname or parsed.username or parsed.password \
-            or any(c.isspace() for c in url) or board_width(url, 15) is None:
+            or parsed.query or parsed.fragment or malformed \
+            or any(c.isspace() for c in url) or board_width(decoded, 15) is None:
         fail(f"url for {p['name']} must be a plain https link: {url!r}")
 names = [p["name"].strip().casefold() for p in projects]
 if len(set(names)) != len(names):
