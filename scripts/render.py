@@ -390,6 +390,30 @@ for p in projects:
         text, re.IGNORECASE)]
     found += [(int(y), int(m), 1) for m, y in re.findall(
         r"(?<![\d/-])(\d{1,2})-(\d{4})(?![\d])", text)]
+    # Underscores, spaces, no separator at all, a glued month
+    # name, slashes around the month and a dotted month-year are
+    # the same claim again: "18_12_2027", "20271218", "18Dec2027"
+    # and "12.2027" all printed a future check beside a 2026 stamp.
+    found += [(int(y), int(m), int(d)) for d, m, y in re.findall(
+        r"(?<![\d_])(\d{1,2})[ _](\d{1,2})[ _](\d{4})(?![\d_])", text)]
+    found += [(int(y), int(m), int(d)) for y, m, d in re.findall(
+        r"(?<![\d_])(\d{4})[ _](\d{1,2})[ _](\d{1,2})(?![\d_])", text)]
+    found += [(int(y), int(m), int(d)) for y, m, d in re.findall(
+        r"(?<!\d)(\d{4})(\d{2})(\d{2})(?!\d)", text)]
+    found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<!\d)(\d{{1,2}})({month_names})(\d{{4}})(?!\d)", text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], 1) for m, y in re.findall(
+        rf"\b({month_names})(\d{{4}})(?!\d)", text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], 1) for y, m in re.findall(
+        rf"(?<!\d)(\d{{4}}) ({month_names})\b", text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<!\d)(\d{{1,2}})/({month_names})/(\d{{4}})(?!\d)", text, re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})/(\d{{1,2}})/(\d{{4}})(?!\d)", text, re.IGNORECASE)]
+    found += [(int(y), int(m), 1) for y, m in re.findall(
+        r"(?<![\d.])(\d{4})\.(\d{1,2})(?![.\d])", text)]
+    found += [(int(y), int(m), 1) for m, y in re.findall(
+        r"(?<![\d.])(\d{1,2})\.(\d{4})(?![.\d])", text)]
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)
