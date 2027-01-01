@@ -266,3 +266,17 @@ class RenderSourceShapeTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+    def test_a_conflicting_figure_in_any_spelling_or_field_is_refused(self):
+        # Singular labels, "bottle photos" without "verified", and
+        # figures sitting in the name or status field are the same
+        # claim as the proof line's, however they are spelled.
+        for mutate in (
+            lambda s: s["projects"][1].update(
+                proof="2,098 scent · 588 guide · 135 bottle photos"),
+            lambda s: s["projects"][0].update(status="2,098 scents"),
+            lambda s: s["projects"][1].update(name="FPL 2,098 scents"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)

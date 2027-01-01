@@ -178,12 +178,19 @@ if sillage is not None:
     # entirely) passed because the right number was also present.
     # Every quoted figure with one of these labels, anywhere on
     # the board, must be the figure it claims to be.
-    for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
-                          (sillage["photos"], "verified bottle photos")):
+    # The singular, and "bottle photos" without "verified", are the
+    # same claim in a shorter coat: "2,098 scent · 135 bottle
+    # photos" printed beside the right figures and passed. And the
+    # name and status fields are part of the single source too —
+    # a conflicting figure there is a claim waiting to be quoted,
+    # however little of it the board itself draws.
+    for figure, label in ((sillage["scents"], r"scents?"), (sillage["guides"], r"guides?"),
+                          (sillage["photos"], r"(?:verified )?bottle photos?")):
         for p in projects:
-            for quoted in re.findall(rf"(?<![\d,])(\d[\d,]*) {re.escape(label)}(?!\d)", p["proof"]):
-                if int(quoted.replace(",", "")) != figure:
-                    fail(f"{p['name']} proof quotes {quoted} {label} but the figure is {figure:,}")
+            for field in ("name", "status", "proof"):
+                for quoted in re.findall(rf"(?<![\d,])(\d[\d,]*) {label}(?!\d)", p[field]):
+                    if int(quoted.replace(",", "")) != figure:
+                        fail(f"{p['name']} {field} quotes {quoted} beside {label} but the figure is {figure:,}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
     fail("shopfront must be a non-empty list")
