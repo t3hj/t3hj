@@ -18,7 +18,7 @@ class ReadmeClaimsTest(unittest.TestCase):
         # on 587 pages, and 192 brands — promoting pages into
         # guides overstated the catalogue beside the portfolio,
         # which already says it the checked way.
-        self.assertIn("2,097 scents · 558 guides on 587 pages (31 Dec 2026)", README)
+        self.assertIn("2,097 scents across 192 brands · 558 guides on 587 pages (31 Dec 2026)", README)
         self.assertNotIn("587 guides", README)
         import json
         status = json.loads((ROOT / "status.json").read_text())
