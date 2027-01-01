@@ -228,10 +228,13 @@ if sillage is not None:
                 # claim: "2,098-scents" and "scents: 2,098" printed
                 # beside the right figure and passed.
                 quoted = re.findall(
-                    rf"(?<![\d,])({number})(\+?)[\s-]+{label}(?!\d)", p[field],
+                    rf"(?<![\d,])({number})(\+?)[\s-]+(?:of\s+)?{label}(?!\d)", p[field],
                     re.IGNORECASE)
+                # A dash or bracket after the label is the colon
+                # again: "scents \u2014 2,098" and "scents (2,098)"
+                # printed beside the right figure and passed.
                 quoted += re.findall(
-                    rf"\b{label}\s*[:=]?\s*({number})(\+?)(?!\d)", p[field],
+                    rf"\b{label}\s*(?:[:=\u2014\u2013-]\s*|\(\s*)?({number})(\+?)(?!\d)", p[field],
                     re.IGNORECASE)
                 for value, plus in quoted:
                     if plus or int(re.sub(r"[^\d]", "", value)) != figure:
@@ -270,7 +273,9 @@ for p in projects:
     # "shopfront 100%" printed beside a 99/100 row and passed.
     quoted += [figure for field in ("name", "status", "proof")
                for figure in re.findall(
-                   r"\b(?:shopfront|dogfood|score)\s*[:=]?\s*(\d{1,3})(?:\s*(?:%|percent\b)|(?![\d/]))",
+                   # "score of 100", "scored 100" and "shopfront
+                   # \u2014 100" are the bare score in other words.
+                   r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013-]\s*)?(?:of\s+)?(\d{1,3})(?:\s*(?:%|percent\b)|(?![\d/]))",
                    p[field], re.IGNORECASE)]
     if not quoted:
         continue

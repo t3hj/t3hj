@@ -424,3 +424,18 @@ class RenderRound41ScoreDateTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+
+class RenderRound42FiguresTest(RenderTest):
+    def test_dashed_and_bracketed_figures_must_agree(self):
+        for mutate in (
+            lambda s: s["projects"][1].update(proof="scents \u2014 2,098"),
+            lambda s: s["projects"][1].update(proof="scents (2,098)"),
+            lambda s: s["projects"][1].update(proof="2,098 of scents"),
+            lambda s: s["projects"][3].update(proof="shopfront score of 100"),
+            lambda s: s["projects"][3].update(proof="scored 100"),
+            lambda s: s["projects"][3].update(proof="shopfront \u2014 100"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
