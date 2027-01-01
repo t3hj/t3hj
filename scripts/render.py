@@ -17,8 +17,12 @@ def board_width(text, font_px, bold=False):
     # reorders the SVG text. Invisible marks count too: zero-width,
     # LRM/RLM, the Arabic letter mark, soft hyphen and BOM reorder
     # or hide board text without taking any width.
+    # Deprecated format marks and the supplementary variation
+    # selectors are the same invisible text: both printed on the
+    # board after the other demos learned to strip them.
     if any(ord(c) < 32 or ord(c) == 127 or c in "\u00ad\u034f\u061c\u180e\u200b\u200c\u200d\u200e\u200f\u202a\u202b\u202c\u202d\u202e\u2060\u2066\u2067\u2068\u2069\ufeff\ufff9\ufffa\ufffb"
            or 0xe0001 <= ord(c) <= 0xe007f or 0xfe00 <= ord(c) <= 0xfe0f
+           or 0x206a <= ord(c) <= 0x206f or 0xe0100 <= ord(c) <= 0xe01ef
            for c in text):
         return None
     def share(c):

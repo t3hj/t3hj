@@ -387,3 +387,14 @@ class RenderSeptPercentTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+
+class RenderRound41MarksTest(RenderTest):
+    def test_newer_invisible_marks_are_refused_on_the_board(self):
+        for mark in ("\u206a", "\u206f", "\U000e0100", "\U000e01ef"):
+            with self.subTest(mark=repr(mark)):
+                result, before, after = self.render(
+                    lambda s, mark=mark: s["projects"][0].update(
+                        proof="2,097 scents" + mark + " \u00b7 587 guides \u00b7 134 verified bottle photos"))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
