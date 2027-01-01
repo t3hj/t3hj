@@ -203,6 +203,22 @@ class RenderCrossCheckTest(RenderTest):
 
 
 class RenderSourceShapeTest(RenderTest):
+    def test_hyphen_and_month_year_dates_are_dates(self):
+        for proof in ("last checked 18-Dec-2027",
+                      "last checked Dec-18-2027",
+                      "last checked Dec 2027",
+                      "last checked December 2027",
+                      "last checked 2027-12"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][1].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        # The updated month itself is not the future.
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(proof="last checked Dec 2026"))
+        self.assertEqual(result.returncode, 0, result.stderr)
+
     def test_junk_status_and_url_are_refused(self):
         for mutate in (
             lambda s: s["projects"][0].update(url="javascript:alert(1)"),

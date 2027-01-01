@@ -231,6 +231,23 @@ for p in projects:
     # UK order, as every dated row here is written.
     found += [(int(y), int(m), int(d)) for d, m, y in re.findall(
         r"(?<![\d])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?![\d])", p["proof"])]
+    # Hyphens join the same claim: "18-Dec-2027" and "Dec-18-2027"
+    # printed a future check the spaced forms were refused for.
+    found += [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)?-({month_names})\.?-(\d{{4}})(?!\d)",
+        p["proof"], re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})\.?-(\d{{1,2}})(?:st|nd|rd|th)?-(\d{{4}})(?!\d)",
+        p["proof"], re.IGNORECASE)]
+    # A month with a year is a date at month precision: "checked
+    # Dec 2027" and "checked 2027-12" claim a check in a month
+    # that had not started when the board was updated. The first
+    # of the month stands for it, so the updated month itself and
+    # the full dates above (which contain this shape) still pass.
+    found += [(int(y), months[m.title()], 1) for m, y in re.findall(
+        rf"\b({month_names})\.? (\d{{4}})(?!\d)", p["proof"], re.IGNORECASE)]
+    found += [(int(y), int(m), 1) for y, m in re.findall(
+        r"(?<![\d])(\d{4})-(\d{1,2})(?![-\d])", p["proof"])]
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)
