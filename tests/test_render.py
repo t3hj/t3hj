@@ -962,3 +962,30 @@ class CredentialPathTest(RenderTest):
             lambda s: s["projects"][0].update(
                 url="https://github.com/t3hj/cookie-jar"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderPagesFigureTest(RenderTest):
+    def test_the_page_count_must_agree_like_the_guide_count(self):
+        # Guides had a structured figure to agree with and pages
+        # did not: "560 guides on 999 pages" rendered onto the
+        # board unchecked, and deleting a pages figure would
+        # have unchecked it again.
+        status = json.loads((ROOT / "status.json").read_text())
+        base = status["projects"][0]["proof"]
+        pages = status["sillage"]["pages"]
+        for mutate in (
+            lambda s: s["projects"][0].update(
+                proof=base.replace(f"{pages} pages", "999 pages")),
+            lambda s: s["projects"][0].update(
+                proof=f"{base} · 999 pages"),
+            lambda s: s["projects"][0].update(
+                proof=f"{base} · pages: 999"),
+            lambda s: s["sillage"].pop("pages"),
+            lambda s: s["sillage"].update(pages="599"),
+        ):
+            result, before, after = self.render(mutate)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertEqual(before, after)
+        result, _, after = self.render(lambda s: None)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        self.assertIn(f"{pages} pages", after["proof-board.svg"])

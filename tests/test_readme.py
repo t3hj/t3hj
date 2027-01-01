@@ -23,7 +23,7 @@ class ReadmeClaimsTest(unittest.TestCase):
         self.assertNotIn("558 guides", README)
         import json
         status = json.loads((ROOT / "status.json").read_text())
-        self.assertEqual(status["sillage"], {"scents": 2097, "guides": 560, "brands": 192, "photos": 134})
+        self.assertEqual(status["sillage"], {"scents": 2097, "guides": 560, "pages": 599, "brands": 192, "photos": 134})
         self.assertIn("134 verified bottle photos (1 Jan 2027)", README)
         self.assertNotIn("Dot Leader", README)
         self.assertNotIn("Menu Scanner", README)

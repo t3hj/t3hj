@@ -284,9 +284,12 @@ if sillage is None and sillage_rows:
 if sillage is not None:
     if not isinstance(sillage, dict):
         fail("sillage must be an object")
-    if set(sillage) - {"scents", "guides", "brands", "photos"}:
-        fail(f"unknown sillage fields: {sorted(set(sillage) - {'scents', 'guides', 'brands', 'photos'})}")
-    for key in ("scents", "guides", "photos"):
+    if set(sillage) - {"scents", "guides", "pages", "brands", "photos"}:
+        fail(f"unknown sillage fields: {sorted(set(sillage) - {'scents', 'guides', 'pages', 'brands', 'photos'})}")
+    # Pages is required beside guides: carried only inside the
+    # proof line, "560 guides on 999 pages" rendered unchecked
+    # while every other figure on the row had to agree.
+    for key in ("scents", "guides", "pages", "photos"):
         value = sillage.get(key)
         if isinstance(value, bool) or not isinstance(value, int) or value < 0:
             fail(f"sillage {key} must be a whole number: {value!r}")
@@ -298,9 +301,10 @@ if sillage is not None:
             fail(f"sillage brands must be a whole number: {value!r}")
     proof = sillage_rows[0]["proof"] if sillage_rows else ""
     for figure, label in ((sillage["scents"], "scents"), (sillage["guides"], "guides"),
+                          (sillage["pages"], "pages"),
                           (sillage["photos"], "verified bottle photos")):
         # A substring is not the figure: 97 "matched" the 2,097 in
-        # the proof line, 87 the 587 and 34 the 134, so the board
+        # the proof line, 60 the 560 and 34 the 134, so the board
         # could disagree with itself while passing this check.
         if not re.search(rf"(?<![\d,]){figure:,} {re.escape(label)}(?!\d)", proof):
             fail(f"Sillage proof line does not carry {figure:,} {label}")
@@ -340,6 +344,11 @@ if sillage is not None:
                    (sillage["photos"], r"(?:verified )?(?:bottle )?(?:photos?|images?|pictures?)(?: of bottles)?", projects)]
     if "brands" in sillage:
         figure_rows.append((sillage["brands"], r"brands?", sillage_rows))
+    # Pages is checked in the Sillage row only, like brands:
+    # another project's pages are its own claim, but a second
+    # page figure beside the checked one is this row disagreeing
+    # with itself.
+    figure_rows.append((sillage["pages"], r"(?:guide )?pages?", sillage_rows))
     for figure, label, rows in figure_rows:
         for p in rows:
             for field in ("name", "status", "proof"):
