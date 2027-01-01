@@ -42,6 +42,18 @@ class ReadmeClaimsTest(unittest.TestCase):
         # every other figure on the page.
         self.assertIn("41/100 to 99/100 (checked 31 Dec 2026)", README)
 
+    def test_shopfront_board_carries_its_updated_stamp(self):
+        # The proof board stamps its updated date in the image;
+        # the shopfront board did not, so its scores cropped or
+        # screenshotted alone were undated figures, and the
+        # README had to call them undated snapshots.
+        import json
+
+        updated = json.loads((ROOT / "status.json").read_text())["updated"]
+        shopfront = (ROOT / "assets" / "shopfront.svg").read_text()
+        self.assertIn(f"updated {updated}", shopfront)
+        self.assertNotIn("undated snapshots", README)
+
 
 if __name__ == "__main__":
     unittest.main()

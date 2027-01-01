@@ -515,17 +515,20 @@ svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="900" height="{board_h}" 
        f'{rows}</svg>')
 bars = ""
 for i, r in enumerate(shopfront):
-    y = 70 + i * 52
+    y = 96 + i * 52
     score = r["score"]
     w = int(score * 4.2)
     bars += (f'<text x="36" y="{y}" fill="#f5efe0" font-size="16">{esc(r["repo"])}</text>'
              f'<rect x="300" y="{y-16}" width="420" height="18" rx="9" fill="#223328"/>'
              f'<rect x="300" y="{y-16}" width="{w}" height="18" rx="9" fill="#c9a227"/>'
              f'<text x="735" y="{y}" fill="#c9a227" font-size="17" font-weight="700">{score}/100</text>')
-shop_h = 70 + len(shopfront) * 52
+shop_h = 96 + len(shopfront) * 52
+# The proof board stamps its updated date in the image; this
+# board did not, so its scores cropped alone were undated.
 svg2 = (f'<svg xmlns="http://www.w3.org/2000/svg" width="820" height="{shop_h}" viewBox="0 0 820 {shop_h}">'
         f'<rect width="820" height="{shop_h}" rx="18" fill="#0b1510"/>'
         f'<text x="36" y="40" fill="#c9a227" font-size="15" letter-spacing="3">SHOPFRONT SCORES — LINTED BY MY OWN TOOL</text>'
+        f'<text x="36" y="64" fill="#f5efe0" font-size="13">Self-check scores · updated {esc(updated)} · recheck a repo before quoting its score</text>'
         f'{bars}</svg>')
 (root / "assets/proof-board.svg").write_text(svg)
 (root / "assets/shopfront.svg").write_text(svg2)

@@ -45,7 +45,7 @@ By day I teach robotics and coding as a Master Instructor — 500+ students, whi
 
 ![Shopfront self-check scores for agent-receipts, repo-shopfront-linter and portfolio-website, from my own linter](assets/shopfront.svg)
 
-Shopfront scores above are undated snapshots from my own linter — a self-check, not an outside grade. Recheck a repo before quoting its score.
+Shopfront scores above are snapshots from my own linter, stamped with the board's updated date — a self-check, not an outside grade. Recheck a repo before quoting its score.
 
 <details>
 <summary><b>How this profile updates itself</b></summary>
