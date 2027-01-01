@@ -350,6 +350,27 @@ if len(set(repos)) != len(repos):
 # ("shopfront 99/100", "dogfood 99/100"). Editing a row without the
 # proof published a board whose two halves disagreed, the same
 # fault the Sillage figures are already checked for.
+# A score spelled out is the same score: "one hundred percent"
+# and "a hundred points" printed beside a 99/100 row, and
+# "ninety-nine out of a hundred" agreed with it unchecked.
+WORD_ONES = {"zero": 0, "one": 1, "two": 2, "three": 3, "four": 4,
+             "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+             "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13,
+             "fourteen": 14, "fifteen": 15, "sixteen": 16,
+             "seventeen": 17, "eighteen": 18, "nineteen": 19}
+WORD_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50,
+             "sixty": 60, "seventy": 70, "eighty": 80, "ninety": 90}
+WORD_NUMBER = (r"(?:(?:a|one)[\s-]+hundred|(?:"
+               + "|".join(WORD_TENS) + r")(?:[-\s](?:"
+               + "|".join(list(WORD_ONES)[1:10]) + r"))?|"
+               + "|".join(sorted(WORD_ONES, key=len, reverse=True)) + r")")
+
+def word_value(spelled):
+    parts = re.split(r"[-\s]+", spelled.lower())
+    if parts[-1] == "hundred":
+        return 100
+    return sum(WORD_TENS.get(part, WORD_ONES.get(part, 0)) for part in parts)
+
 scores = {fold_name(r["repo"]): r["score"] for r in shopfront}
 for p in projects:
     # Name and status quote scores too, and a score quoted there
@@ -379,7 +400,7 @@ for p in projects:
         quoted += [(qualifier, figure, plus or trailing)
                    for qualifier, figure, plus, trailing in re.findall(
                        rf"(?<![\d,])({qualifier}\s*)?(\d{{1,3}})(\+?)"
-                       r"(?:\s*[/\u2044\u2215]\s*100|\s+(?:out of|of|in)\s+(?:100|(?:a|one)\s+hundred))"
+                       r"(?:\s*[/\u2044\u2215]\s*100|[\s-]+(?:out[\s-]+of|of|in)[\s-]+(?:100|(?:a|one)[\s-]+hundred))"
                        r"(\+|\s+or\s+(?:better|more|above|higher))?(?!\d)",
                        text, re.IGNORECASE)]
         # A percent beside the score's own label, or the bare number
@@ -391,7 +412,18 @@ for p in projects:
                        # \u2014 100" are the bare score in other words.
                        r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?"
                        rf"(?:({qualifier})\s*)?(?:of\s+)?(\d{{1,3}})(\+?)"
-                       r"(?:\s*(?:%|percent\b|per\s+cent\b)|(?![\d/]))",
+                       r"(?:\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b)|(?![\d/]))",
+                       text, re.IGNORECASE)]
+        quoted += [(qualifier, str(word_value(figure)), "")
+                   for qualifier, figure in re.findall(
+                       rf"(?<![\d,])({qualifier}\s*)?\b({WORD_NUMBER})"
+                       r"[\s-]+(?:out[\s-]+of|of|in)[\s-]+(?:a|one)[\s-]+hundred\b",
+                       text, re.IGNORECASE)]
+        quoted += [(qualifier, str(word_value(figure)), "")
+                   for qualifier, figure in re.findall(
+                       r"\b(?:shopfront|dogfood|scored?)\s*(?:[:=\u2014\u2013/|\u2192-]\s*)?"
+                       rf"(?:({qualifier})\s*)?(?:of\s+)?\b({WORD_NUMBER})\b"
+                       r"(?:\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)|(?![\d/]))",
                        text, re.IGNORECASE)]
         if slug in scores:
             # A scored project quoting any percent quotes its
@@ -401,7 +433,13 @@ for p in projects:
             quoted += [(qualifier, figure, plus)
                        for qualifier, figure, plus in re.findall(
                            rf"(?<![\d,])({qualifier}\s*)?"
-                           r"(\d{1,3})(\+?)\s*(?:%|percent\b|per\s+cent\b|points?\b|pts\.?\b)",
+                           r"(\d{1,3})(\+?)\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)",
+                           text, re.IGNORECASE)]
+        if slug in scores:
+            quoted += [(qualifier, str(word_value(figure)), "")
+                       for qualifier, figure in re.findall(
+                           rf"(?<![\d,])({qualifier}\s*)?\b({WORD_NUMBER})\b"
+                           r"\s*(?:%|percent\b|per[-\s]cent\b|pct\.?\b|points?\b|pts\.?\b)",
                            text, re.IGNORECASE)]
     if not quoted:
         continue

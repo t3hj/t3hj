@@ -745,3 +745,35 @@ class RenderRound54DateTest(RenderTest):
                     lambda s, proof=proof: s["projects"][1].update(
                         proof=proof))
                 self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class RenderRound55ScoreTest(RenderTest):
+    def test_a_score_spelled_out_or_in_other_units_must_agree(self):
+        # "one hundred percent", "a hundred points", "100 per-cent",
+        # "100 pct" and "99-out-of-100" printed beside a 99/100 row:
+        # the figure was right or wrong in words and units the
+        # checks never read.
+        for proof in ("shopfront 99/100, linted 100 per-cent",
+                      "shopfront 99/100, linted 100 pct",
+                      "one hundred percent", "a hundred points",
+                      "one hundred out of a hundred",
+                      "score: one hundred", "100-out-of-100"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        for proof in ("ninety-nine out of a hundred",
+                      "ninety nine percent", "99 per-cent",
+                      "99-out-of-100"):
+            with self.subTest(proof=proof):
+                result, _, _ = self.render(
+                    lambda s, proof=proof: s["projects"][3].update(
+                        proof=proof))
+                self.assertEqual(result.returncode, 0, result.stderr)
+        # An unscored project's spelled-out percent is its own.
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(
+                proof="one hundred percent deterministic"))
+        self.assertEqual(result.returncode, 0, result.stderr)
