@@ -937,3 +937,28 @@ class RenderRelativePastDateTest(RenderTest):
             lambda s: s["projects"][1].update(
                 proof="last checked 18 Dec 2026"))
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class CredentialPathTest(RenderTest):
+    def test_a_credential_segment_in_a_project_url_is_refused(self):
+        # Query and fragment tokens were refused, but the same
+        # credential as a path segment — a token, cookie or CVV
+        # with its value after it — sat in the single source
+        # waiting to be copied as the project link. A plain
+        # segment that merely contains the word still renders.
+        for url in ("https://github.com/t3hj/token/abc123",
+                    "https://github.com/t3hj/cookie/abc123",
+                    "https://github.com/t3hj/session-cookie/abc123",
+                    "https://github.com/t3hj/cvv/123",
+                    "https://github.com/t3hj/order/123456",
+                    "https://github.com/t3hj/token_abc123",
+                    "https://github.com/t3hj;token=abc123"):
+            with self.subTest(url=url):
+                result, before, after = self.render(
+                    lambda s, url=url: s["projects"][0].update(url=url))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+        result, _, _ = self.render(
+            lambda s: s["projects"][0].update(
+                url="https://github.com/t3hj/cookie-jar"))
+        self.assertEqual(result.returncode, 0, result.stderr)

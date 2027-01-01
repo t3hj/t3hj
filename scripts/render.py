@@ -201,6 +201,56 @@ for p in projects:
     path_ok = parsed is not None and "//" not in parsed.path and not any(
         segment in (".", "..")
         for segment in urllib.parse.unquote(parsed.path).split("/"))
+    # The path carries the credential the query was refused for:
+    # a token, cookie, CVV or order segment with its value after
+    # it (plain, matrix, glued or behind an encoded slash) sat in
+    # the single source waiting to be copied as the project link.
+    # A segment that merely contains the word is a plain path.
+    credential_names = {
+        "token", "accesstoken", "authtoken", "refreshtoken",
+        "idtoken", "bearertoken", "sessiontoken", "apikey",
+        "secret", "secretkey", "password", "passcode", "passphrase",
+        "credential", "signature", "privatekey", "session",
+        "sessionid", "sessionkey", "auth", "bearer", "otp", "jwt",
+        "pin", "nonce", "sid", "csrf", "xsrf", "authcode",
+        "accesscode", "pwd", "cookie", "sessioncookie",
+        "authcookie", "logincookie", "setcookie", "phpsessid",
+        "connectsid", "cvv", "cvc", "cardnumber", "sortcode",
+        "iban", "passport", "giftcardpin", "clientid", "userid",
+        "customerid", "accountid", "memberid", "codeverifier",
+        "recoverycode", "backupcode", "totp", "mfa", "2fa",
+        "authenticator", "magiclink", "passwordreset", "invite",
+        "referral", "coupon", "promo", "voucher", "giftcard",
+        "order", "receipt", "invoice", "booking", "reservation",
+        "ticket", "confirmation", "transaction", "tracking",
+        "parcel", "shipment", "consignment", "waybill",
+        "reference", "invitation", "discount",
+    }
+    def credential_name(name):
+        folded = re.sub(r"[^a-z0-9]", "", name.lower()).removesuffix("s")
+        return folded in credential_names or folded.endswith(
+            ("token", "secret", "apikey", "password", "accesskey",
+             "sessionid", "secretkey", "sessionkey", "cookie"))
+    # urlparse lifts a matrix parameter off the last segment
+    # into params; it is judged with the path it rode in on.
+    raw_path = (parsed.path if parsed else "") + (
+        ";" + parsed.params if parsed and parsed.params else "")
+    segments = [seg for part in urllib.parse.unquote(raw_path).split("/")
+        for seg in part.split("/") if seg]
+    path_credential = False
+    for i, segment in enumerate(segments):
+        head, *matrix = segment.split(";")
+        if any("=" in part and credential_name(part.split("=")[0])
+               for part in matrix):
+            path_credential = True
+        if "=" in head and credential_name(head.split("=")[0]):
+            path_credential = True
+        glued = re.fullmatch(r"([A-Za-z][A-Za-z0-9_-]*)([:\-._~])(.+)", head)
+        if glued and credential_name(glued.group(1)) and (
+                glued.group(2) == ":" or any(c.isdigit() for c in glued.group(3))):
+            path_credential = True
+        if credential_name(head) and i < len(segments) - 1:
+            path_credential = True
     # A backslash is a slash to a browser and the pipe, caret,
     # backtick, braces, angle brackets, quote and square brackets
     # are percent-encoded on the way out: each sat in the single
@@ -208,7 +258,7 @@ for p in projects:
     # than the text shows.
     if parsed is None or parsed.scheme != "https" or not host_ok or not port_ok or not path_ok \
             or parsed.username or parsed.password \
-            or parsed.query or parsed.fragment or malformed \
+            or parsed.query or parsed.fragment or malformed or path_credential \
             or re.search(r'[\\|\\^`{}<>"\[\]]', url) \
             or any(c.isspace() for c in url) or board_width(decoded, 15) is None:
         fail(f"url for {p['name']} must be a plain https link: {url!r}")
