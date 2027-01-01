@@ -7,6 +7,7 @@ renderer against a throwaway copy so a refused update is shown
 to leave both published boards untouched.
 """
 
+import datetime
 import json
 import pathlib
 import shutil
@@ -834,13 +835,17 @@ class RenderRound56ScoreTest(RenderTest):
 
 class RenderRound56DateTest(RenderTest):
     def test_a_bare_future_year_after_checked_is_a_date(self):
-        # "last checked 2027" printed a future check beside a
-        # 2026 stamp: every month-and-year spelling was read and
+        # A bare future year printed a future check beside the
+        # stamp: every month-and-year spelling was read and
         # the year on its own was not. A comma after the day in
         # "Dec.18,2027" and an apostrophe year glued to the month
         # ("18Dec'27", "Dec 18 '27") slipped past the same way.
-        for proof in ("last checked 2027", "checked in 2027",
-                      "verified 2027", "checked Dec.18,2027",
+        # The future year is worked out, not written down: the
+        # written-down one stopped being future on 1 Jan 2027
+        # and five of these checks failed on the year turning.
+        future = datetime.date.today().year + 1
+        for proof in (f"last checked {future}", f"checked in {future}",
+                      f"verified {future}", "checked Dec.18,2027",
                       "checked 18Dec'27", "checked Dec 18 '27"):
             with self.subTest(proof=proof):
                 result, before, after = self.render(
@@ -896,7 +901,8 @@ class RenderRelativeDateTest(RenderTest):
                       "checked next month", "checked next year",
                       "verified in a week", "as of next Friday",
                       "last checked today", "checked yesterday",
-                      "checked Q1 2027", "checked early 2027",
+                      f"checked Q1 {datetime.date.today().year + 1}",
+                      f"checked early {datetime.date.today().year + 1}",
                       "checked spring 2027", "checked winter 2027"):
             with self.subTest(proof=proof):
                 result, before, after = self.render(
