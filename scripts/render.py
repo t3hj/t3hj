@@ -160,7 +160,7 @@ if len(set(repos)) != len(repos):
 # fault the Sillage figures are already checked for.
 scores = {r["repo"].strip().casefold(): r["score"] for r in shopfront}
 for p in projects:
-    quoted = re.findall(r"(?<![\d,])(\d{1,3})\s*/\s*100(?!\d)", p["proof"])
+    quoted = re.findall(r"(?<![\d,])(\d{1,3})(?:\s*/\s*|\s+out of\s+)100(?!\d)", p["proof"])
     if not quoted:
         continue
     slug = re.sub(r"[^a-z0-9]+", "-", p["name"].strip().casefold()).strip("-")
@@ -183,12 +183,21 @@ for p in projects:
     # Every spelling is the same claim: "18 December 2027",
     # "December 18, 2027" and "2027-12-18" printed a future check
     # the abbreviated form was refused for.
-    found = [(int(y), months[m], int(d)) for d, m, y in re.findall(
-        rf"(?<![\d])(\d{{1,2}}) ({month_names}) (\d{{4}})(?!\d)", p["proof"])]
-    found += [(int(y), months[m], int(d)) for m, d, y in re.findall(
-        rf"\b({month_names}) (\d{{1,2}}), (\d{{4}})(?!\d)", p["proof"])]
+    # Ordinals, lowercase, a full stop after the abbreviation, no
+    # comma, and slash/dot/dash numeric forms are the same claim
+    # again: "18th December 2027", "december 18 2027" and
+    # "18/12/2027" all printed a future check beside a 2026 stamp.
+    found = [(int(y), months[m.title()], int(d)) for d, m, y in re.findall(
+        rf"(?<![\d])(\d{{1,2}})(?:st|nd|rd|th)? ({month_names})\.? (\d{{4}})(?!\d)",
+        p["proof"], re.IGNORECASE)]
+    found += [(int(y), months[m.title()], int(d)) for m, d, y in re.findall(
+        rf"\b({month_names})\.? (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{4}})(?!\d)",
+        p["proof"], re.IGNORECASE)]
     found += [(int(y), int(m), int(d)) for y, m, d in re.findall(
-        r"(?<![\d])(\d{4})-(\d{2})-(\d{2})(?![\d])", p["proof"])]
+        r"(?<![\d])(\d{4})[-/.](\d{1,2})[-/.](\d{1,2})(?![\d])", p["proof"])]
+    # UK order, as every dated row here is written.
+    found += [(int(y), int(m), int(d)) for d, m, y in re.findall(
+        r"(?<![\d])(\d{1,2})[-/.](\d{1,2})[-/.](\d{4})(?![\d])", p["proof"])]
     for year, month, day in found:
         try:
             checked = datetime.date(year, month, day)
