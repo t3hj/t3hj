@@ -200,20 +200,28 @@ if sillage is not None:
     # name and status fields are part of the single source too —
     # a conflicting figure there is a claim waiting to be quoted,
     # however little of it the board itself draws.
-    for figure, label in ((sillage["scents"], r"scents?"), (sillage["guides"], r"guides?"),
-                          (sillage["photos"], r"(?:verified )?bottle photos?")):
+    # Synonyms and a bare "photos" are the same claim again:
+    # "2,098 fragrances", "588 fragrance guides" and "photos: 135"
+    # printed beside the right figures and passed. A thousands
+    # separator spelled with a dot, a space or a fullwidth comma
+    # is the same figure, and a trailing plus ("2,097+ scents")
+    # claims more than the figure however it is spelled.
+    number = r"\d{1,3}(?:[,.\uff0c\u00a0 ]\d{3})+|\d[\d,]*"
+    for figure, label in ((sillage["scents"], r"(?:scents?|fragrances?|perfumes?)"),
+                          (sillage["guides"], r"(?:fragrance )?guides?"),
+                          (sillage["photos"], r"(?:verified )?(?:bottle )?photos?")):
         for p in projects:
             for field in ("name", "status", "proof"):
                 # Hyphenated and label-first spellings are the same
                 # claim: "2,098-scents" and "scents: 2,098" printed
                 # beside the right figure and passed.
                 quoted = re.findall(
-                    rf"(?<![\d,])(\d[\d,]*)[\s-]+{label}(?!\d)", p[field])
+                    rf"(?<![\d,])({number})(\+?)[\s-]+{label}(?!\d)", p[field])
                 quoted += re.findall(
-                    rf"\b{label}\s*[:=]?\s*(\d[\d,]*)(?!\d)", p[field])
-                for value in quoted:
-                    if int(value.replace(",", "")) != figure:
-                        fail(f"{p['name']} {field} quotes {value} beside {label} but the figure is {figure:,}")
+                    rf"\b{label}\s*[:=]?\s*({number})(\+?)(?!\d)", p[field])
+                for value, plus in quoted:
+                    if plus or int(re.sub(r"[^\d]", "", value)) != figure:
+                        fail(f"{p['name']} {field} quotes {value}{plus} beside {label} but the figure is {figure:,}")
 shopfront = s.get("shopfront")
 if not isinstance(shopfront, list) or not shopfront:
     fail("shopfront must be a non-empty list")

@@ -342,3 +342,24 @@ class RenderShapeTest(RenderTest):
             result, before, after = self.render(mutate)
             self.assertNotEqual(result.returncode, 0)
             self.assertEqual(before, after)
+
+
+class RenderSynonymTest(RenderTest):
+    def test_synonyms_and_plus_figures_must_agree(self):
+        base = "2,097 scents · 587 guides · 134 verified bottle photos"
+        for proof in (base + " · 2,098 fragrances",
+                      base + " · 588 fragrance guides",
+                      base + " · photos: 135",
+                      base + " · 2,097+ scents",
+                      base + " · 2.098 scents",
+                      base + " · 2 098 scents"):
+            with self.subTest(proof=proof):
+                result, before, after = self.render(
+                    lambda s, proof=proof: s["projects"][0].update(proof=proof))
+                self.assertNotEqual(result.returncode, 0)
+                self.assertEqual(before, after)
+
+    def test_the_same_figure_in_another_separator_agrees(self):
+        result, _, _ = self.render(
+            lambda s: s["projects"][1].update(proof="2.097 fragrances"))
+        self.assertEqual(result.returncode, 0, result.stderr)
